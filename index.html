@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark-gold">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI GONG PAY | Live, Meeting, AI & Digital Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+JP:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;700&family=Noto+Sans+Thai:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #09090b;
+      --bg-card: #121216;
+      --bg-elevated: #1a1a20;
+      --text-main: #f8f5ec;
+      --text-muted: #b8b09c;
+      --gold-primary: #d4af37;
+      --gold-light: #f3d982;
+      --gold-dark: #9e7c1c;
+      --border-gold: rgba(212, 175, 55, 0.35);
+      --shadow-gold: 0 10px 30px rgba(212, 175, 55, 0.12);
+      --btn-text: #09090b;
+    }
+
+    html[data-theme="white-gold"] {
+      --bg-main: #fcfaf4;
+      --bg-card: #ffffff;
+      --bg-elevated: #f6f0df;
+      --text-main: #1b1811;
+      --text-muted: #5c5340;
+      --gold-primary: #b88917;
+      --gold-light: #d4af37;
+      --gold-dark: #85610a;
+      --border-gold: rgba(184, 137, 23, 0.35);
+      --shadow-gold: 0 10px 28px rgba(184, 137, 23, 0.14);
+      --btn-text: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Thai', 'Noto Sans SC', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans Devanagari', 'Noto Sans Arabic', sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Top Control Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-gold);
+      backdrop-filter: blur(12px);
+    }
+
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: 0.5px;
+      color: var(--gold-primary);
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold-primary), var(--gold-light));
+      color: var(--btn-text);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .controls-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .theme-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: var(--bg-elevated);
+      color: var(--gold-primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px 0 12px;
+      border-top: 1px solid var(--border-gold);
+    }
+
+    .lang-btn {
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-gold);
+      background: transparent;
+      color: var(--text-main);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .lang-btn.active,
+    .lang-btn:hover {
+      background: linear-gradient(135deg, var(--gold-primary), var(--gold-light));
+      color: var(--btn-text);
+      border-color: var(--gold-primary);
+    }
+
+    /* Function Navigation (No numbers) */
+    .nav-ribbon {
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border-gold);
+      padding: 12px 0;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-item {
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .nav-item:hover,
+    .nav-item.active {
+      background: linear-gradient(135deg, var(--gold-primary), var(--gold-light));
+      color: var(--btn-text);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 44px 0 32px;
+      text-align: center;
+    }
+
+    .pill-tag {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: var(--bg-elevated);
+      color: var(--gold-primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, var(--gold-primary), var(--gold-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 760px;
+      margin: 0 auto 24px;
+      color: var(--text-muted);
+      font-size: 1.02rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .btn-primary {
+      padding: 13px 24px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-primary), var(--gold-light));
+      color: var(--btn-text);
+      font-weight: 800;
+      font-size: 0.96rem;
+      box-shadow: var(--shadow-gold);
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-outline {
+      padding: 13px 24px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      color: var(--gold-primary);
+      border: 1px solid var(--gold-primary);
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+    }
+
+    /* Quota Banner */
+    .quota-box {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      border-radius: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      box-shadow: var(--shadow-gold);
+    }
+
+    .quota-header {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+      color: var(--gold-primary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: 68%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+    }
+
+    /* Section Grid */
+    .section {
+      padding: 28px 0;
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+      color: var(--gold-primary);
+      text-align: center;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow-gold);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      color: var(--gold-primary);
+    }
+
+    .card p, .card li {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .card ul li::before {
+      content: "✦ ";
+      color: var(--gold-primary);
+    }
+
+    .price-tag {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .badge-rate {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .card-link {
+      margin-top: 8px;
+      text-align: center;
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-primary);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .card-link:hover {
+      background: linear-gradient(135deg, var(--gold-primary), var(--gold-light));
+      color: var(--btn-text);
+    }
+
+    .summary-banner {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-primary);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-gold);
+    }
+
+    footer {
+      margin-top: 36px;
+      padding: 24px 0;
+      border-top: 1px solid var(--border-gold);
+      background: var(--bg-card);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="container">
+      <div class="topbar-inner">
+        <a href="index.html" class="brand">
+          <span class="brand-badge">AG</span>
+          <span>AI GONG PAY</span>
+        </a>
+        <div class="controls-group">
+          <button id="themeToggle" class="theme-btn" type="button"></button>
+          <a href="auth.html" class="theme-btn" data-i18n="nav_auth"></a>
+        </div>
+      </div>
+
+      <!-- 8 Languages Switcher -->
+      <div class="lang-bar" id="langBar"></div>
+    </div>
+  </header>
+
+  <!-- Function Menu (No Numbers) -->
+  <nav class="nav-ribbon">
+    <div class="container">
+      <div class="nav-links">
+        <a href="index.html" class="nav-item active" data-i18n="nav_home"></a>
+        <a href="live-meeting.html" class="nav-item" data-i18n="nav_live"></a>
+        <a href="ai-studio.html" class="nav-item" data-i18n="nav_ai"></a>
+        <a href="digital-store.html" class="nav-item" data-i18n="nav_store"></a>
+        <a href="pricing.html" class="nav-item" data-i18n="nav_pricing"></a>
+        <a href="dashboard.html" class="nav-item" data-i18n="nav_dashboard"></a>
+        <a href="payment.html" class="nav-item" data-i18n="nav_payment"></a>
+        <a href="affiliate.html" class="nav-item" data-i18n="nav_affiliate"></a>
+        <a href="help.html" class="nav-item" data-i18n="nav_help"></a>
+        <a href="admin.html" class="nav-item" data-i18n="nav_admin"></a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <main class="container">
+    <section class="hero">
+      <span class="pill-tag" data-i18n="hero_badge"></span>
+      <h1 data-i18n="hero_title"></h1>
+      <p data-i18n="hero_sub"></p>
+
+      <div class="hero-actions">
+        <a href="auth.html" class="btn-primary" data-i18n="cta_start"></a>
+        <a href="live-meeting.html" class="btn-outline" data-i18n="cta_live"></a>
+      </div>
+
+      <div class="quota-box">
+        <div class="quota-header">
+          <span data-i18n="quota_title"></span>
+          <span data-i18n="quota_count"></span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Ecosystem -->
+    <section class="section">
+      <h2 class="section-title" data-i18n="sec_services"></h2>
+      <div class="grid-4">
+        <div class="card">
+          <div>
+            <h3 data-i18n="srv_live_t"></h3>
+            <p data-i18n="srv_live_d"></p>
+          </div>
+          <a href="live-meeting.html" class="card-link" data-i18n="btn_open"></a>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3 data-i18n="srv_ai_t"></h3>
+            <p data-i18n="srv_ai_d"></p>
+          </div>
+          <a href="ai-studio.html" class="card-link" data-i18n="btn_open"></a>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3 data-i18n="srv_store_t"></h3>
+            <p data-i18n="srv_store_d"></p>
+          </div>
+          <a href="digital-store.html" class="card-link" data-i18n="btn_open"></a>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3 data-i18n="srv_pass_t"></h3>
+            <p data-i18n="srv_pass_d"></p>
+          </div>
+          <a href="dashboard.html" class="card-link" data-i18n="btn_open"></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Meeting Summary 2 USDT Highlight -->
+    <section class="section">
+      <div class="summary-banner">
+        <div>
+          <h3 style="color: var(--gold-primary); margin-bottom: 6px;" data-i18n="recap_title"></h3>
+          <p style="color: var(--text-muted); font-size: 0.94rem;" data-i18n="recap_desc"></p>
+        </div>
+        <a href="live-meeting.html" class="btn-primary" data-i18n="recap_btn"></a>
+      </div>
+    </section>
+
+    <!-- Packages Overview -->
+    <section class="section">
+      <h2 class="section-title" data-i18n="sec_plans"></h2>
+      <div class="grid-4">
+        <!-- Free -->
+        <div class="card">
+          <div>
+            <h3 data-i18n="plan_free_t"></h3>
+            <div class="price-tag" data-i18n="plan_free_p"></div>
+            <span class="badge-rate" data-i18n="plan_free_c"></span>
+            <ul style="margin-top: 12px;">
+              <li data-i18n="plan_free_1"></li>
+              <li data-i18n="plan_free_2"></li>
+              <li data-i18n="plan_free_3"></li>
+            </ul>
+          </div>
+          <a href="auth.html" class="card-link" data-i18n="btn_select"></a>
+        </div>
+
+        <!-- Starter -->
+        <div class="card">
+          <div>
+            <h3 data-i18n="plan_st_t"></h3>
+            <div class="price-tag" data-i18n="plan_st_p"></div>
+            <span class="badge-rate" data-i18n="plan_st_c"></span>
+            <ul style="margin-top: 12px;">
+              <li data-i18n="plan_st_1"></li>
+              <li data-i18n="plan_st_2"></li>
+              <li data-i18n="plan_st_3"></li>
+            </ul>
+          </div>
+          <a href="payment.html" class="card-link" data-i18n="btn_select"></a>
+        </div>
+
+        <!-- Pro -->
+        <div class="card">
+          <div>
+            <h3 data-i18n="plan_pro_t"></h3>
+            <div class="price-tag" data-i18n="plan_pro_p"></div>
+            <span class="badge-rate" data-i18n="plan_pro_c"></span>
+            <ul style="margin-top: 12px;">
+              <li data-i18n="plan_pro_1"></li>
+              <li data-i18n="plan_pro_2"></li>
+              <li data-i18n="plan_pro_3"></li>
+            </ul>
+          </div>
+          <a href="payment.html" class="card-link" data-i18n="btn_select"></a>
+        </div>
+
+        <!-- VIP Elite -->
+        <div class="card">
+          <div>
+            <h3 data-i18n="plan_vip_t"></h3>
+            <div class="price-tag" data-i18n="plan_vip_p"></div>
+            <span class="badge-rate" data-i18n="plan_vip_c"></span>
+            <ul style="margin-top: 12px;">
+              <li data-i18n="plan_vip_1"></li>
+              <li data-i18n="plan_vip_2"></li>
+              <li data-i18n="plan_vip_3"></li>
+            </ul>
+          </div>
+          <a href="payment.html" class="card-link" data-i18n="btn_select"></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p data-i18n="footer_note"></p>
+    </div>
+  </footer>
+
+  <script>
+    const LANG_CODES = ["th", "en", "zh", "ja", "ko", "vi", "hi", "ar"];
+
+    const I18N = {
+      th: {
+        langNames: { th: "ไทย", en: "อังกฤษ", zh: "จีน", ja: "ญี่ปุ่น", ko: "เกาหลี", vi: "เวียดนาม", hi: "ฮินดี", ar: "อาหรับ" },
+        themeDark: "โทนดำ-ทอง",
+        themeWhite: "โทนขาว-ทอง",
+        nav_home: "หน้าโฮม",
+        nav_live: "ไลฟ์สดและห้องประชุม",
+        nav_ai: "สตูดิโอ AI และแปลภาษา",
+        nav_store: "ร้านค้า eSIM และสตรีมมิ่ง",
+        nav_pricing: "แพ็กเกจและรายได้",
+        nav_dashboard: "การ์ดสมาชิก",
+        nav_payment: "ชำระเงิน USDT",
+        nav_affiliate: "แนะนำเพื่อน",
+        nav_help: "คู่มือและกติกา",
+        nav_admin: "แอดมิน",
+        nav_auth: "เข้าสู่ระบบ / สมัคร",
+        hero_badge: "จ่ายแพ็กเกจเดียว ใช้ได้ทั้งไลฟ์สด ประชุม และผู้ช่วย AI 8 ภาษา",
+        hero_title: "แพลตฟอร์มไลฟ์สด ห้องประชุมธุรกิจ และผู้ช่วย AI ระดับสากล",
+        hero_sub: "เปิดห้องไลฟ์สด ประชุมดีลข้ามประเทศ พร้อมล่าม AI แปลครบ 8 ภาษา การ์ดสมาชิก AI GONG PASS ร้านค้า eSIM โค้ดสตรีมมิ่ง และระบบแนะนำเพื่อน 2 ชั้น ชำระด้วย USDT",
+        cta_start: "สมัครสมาชิกเริ่มต้นฟรี",
+        cta_live: "เข้าสู่ห้องไลฟ์สดและประชุม",
+        quota_title: "สิทธิ์ทดลองแพ็กเกจเริ่มต้นฟรี 30 วัน (สำหรับ 100 คนแรก)",
+        quota_count: "เหลือสิทธิ์ 32 / 100 คน",
+        sec_services: "บริการหลักทั้งหมดในระบบ",
+        srv_live_t: "ไลฟ์สดและห้องประชุมส่วนตัว",
+        srv_live_d: "สร้างห้องไลฟ์สดและประชุมเห็นหน้า แชร์หน้าจอ ปักหมุดห้อง VIPA พร้อมสรุปประชุมครบ 8 ภาษา",
+        srv_ai_t: "ผู้ช่วย AI และล่าม 8 ภาษา",
+        srv_ai_d: "ช่วยร่างสคริปต์ไลฟ์สด ตอบแชตธุรกิจ และแปลภาษาสื่อสารข้ามประเทศได้ทันที",
+        srv_store_t: "ร้านค้า eSIM และสตรีมมิ่ง",
+        srv_store_d: "สั่งซื้อเน็ตเดินทาง eSIM และโค้ดสตรีมมิ่ง Netflix ด้วย USDT จัดส่งรวดเร็วตามรอบระบบ",
+        srv_pass_t: "การ์ดทอง AI GONG PASS",
+        srv_pass_d: "บัตรสมาชิกดิจิทัลยืนยันระดับสิทธิ์ พร้อมลิงก์สร้างรายได้ค่าคอมมิชชัน 2 ชั้น",
+        recap_title: "บริการสรุปประชุมและไลฟ์สดครบทั้ง 8 ภาษา (2 USDT / รอบ)",
+        recap_desc: "บันทึกประเด็นสำคัญจากการไลฟ์สดหรือประชุมในรอบนั้น แล้วสรุปแปลเป็น 8 ภาษาพร้อมกันในคลิกเดียว",
+        recap_btn: "ใช้งานสรุปประชุม 2 USDT",
+        sec_plans: "แพ็กเกจสมาชิก รายเดือน และ รายปี",
+        plan_free_t: "สายฟรี (Free)",
+        plan_free_p: "$0",
+        plan_free_c: "ไม่มีค่าคอมมิชชัน (0%)",
+        plan_free_1: "เข้าดูห้องไลฟ์สดสาธารณะ",
+        plan_free_2: "ทดลอง AI 5 ครั้ง / วัน",
+        plan_free_3: "100 คนแรกทดลอง Starter 30 วัน",
+        plan_st_t: "Starter",
+        plan_st_p: "$5 / เดือน | $49 / ปี",
+        plan_st_c: "ค่าคอมฯ ชั้น 1: 5% | ชั้น 2: 5%",
+        plan_st_1: "เปิดห้องไลฟ์สดและประชุมส่วนตัวได้",
+        plan_st_2: "AI 15 ครั้ง/วัน (รายปี 20 ครั้ง/วัน)",
+        plan_st_3: "ปลดล็อกการ์ด AI GONG PASS",
+        plan_pro_t: "Pro",
+        plan_pro_p: "$10 / เดือน | $99 / ปี",
+        plan_pro_c: "ค่าคอมฯ ชั้น 1: 7% | ชั้น 2: 5%",
+        plan_pro_1: "เปิดห้องไลฟ์ไม่จำกัดรอบ + ล็อกรหัสห้อง",
+        plan_pro_2: "AI 40 ครั้ง/วัน (รายปี 50 ครั้ง/วัน)",
+        plan_pro_3: "ป้ายสถานะ PRO Verified",
+        plan_vip_t: "VIP Elite",
+        plan_vip_p: "$15 / เดือน | $149 / ปี",
+        plan_vip_c: "ค่าคอมฯ ชั้น 1: 15% | ชั้น 2: 10%",
+        plan_vip_1: "ปักหมุดห้องประชุมดีล VIPA หน้าแรก",
+        plan_vip_2: "AI 80 ครั้ง/วัน (รายปี 100 ครั้ง/วัน)",
+        plan_vip_3: "การ์ดทอง VIP ELITE เต็มรูปแบบ",
+        btn_open: "เปิดใช้งาน",
+        btn_select: "เลือกแพ็กเกจนี้",
+        footer_note: "AI GONG PAY (aigongpay.store) • กติการายปีรับค่าคอมฯ เต็มเรทตลอดปี รายเดือนที่ค้างต่ออายุลดเหลือครึ่งหนึ่งทุกชั้น"
+      },
+      en: {
+        langNames: { th: "Thai", en: "English", zh: "Chinese", ja: "Japanese", ko: "Korean", vi: "Vietnamese", hi: "Hindi", ar: "Arabic" },
+        themeDark: "Black & Gold",
+        themeWhite: "White & Gold",
+        nav_home: "Home",
+        nav_live: "Live & Meeting",
+        nav_ai: "AI & Translator",
+        nav_store: "eSIM & Streaming",
+        nav_pricing: "Plans & Rewards",
+        nav_dashboard: "Member Card",
+        nav_payment: "USDT Payment",
+        nav_affiliate: "Affiliate",
+        nav_help: "Guide & Rules",
+        nav_admin: "Admin",
+        nav_auth: "Login / Register",
+        hero_badge: "One Subscription for Both Live Meetings & 8-Language AI Assistant",
+        hero_title: "Global Live Streaming, Business Meeting & AI Platform",
+        hero_sub: "Host live streams and cross-border meetings with 8-language AI translation, AI GONG PASS digital card, eSIM & streaming store, and 2-tier USDT rewards.",
+        cta_start: "Start Free Membership",
+        cta_live: "Enter Live & Meeting Hub",
+        quota_title: "30-Day Starter Trial Quota (First 100 Members)",
+        quota_count: "32 / 100 Spots Left",
+        sec_services: "All Core Platform Services",
+        srv_live_t: "Live Stream & Private Meetings",
+        srv_live_d: "Host video meetings, share screens, pin VIPA deal rooms, and generate 8-language recaps.",
+        srv_ai_t: "AI Assistant & 8-Language Translator",
+        srv_ai_d: "Write live scripts, reply to global clients, and translate across 8 languages instantly.",
+        srv_store_t: "eSIM & Streaming Store",
+        srv_store_d: "Order travel eSIMs and Netflix digital codes with USDT, fulfilled smoothly per schedule.",
+        srv_pass_t: "AI GONG PASS Gold Card",
+        srv_pass_d: "Verified digital membership pass unlocking 2-tier referral commissions.",
+        recap_title: "8-Language Live & Meeting Recap Service (2 USDT / Session)",
+        recap_desc: "Capture key takeaways from your live session and translate into all 8 languages at once.",
+        recap_btn: "Order 2 USDT Recap",
+        sec_plans: "Monthly & Annual Membership Plans",
+        plan_free_t: "Free Tier",
+        plan_free_p: "$0",
+        plan_free_c: "No Affiliate Commission (0%)",
+        plan_free_1: "Watch public live streams",
+        plan_free_2: "5 AI queries per day",
+        plan_free_3: "First 100 get 30-day Starter trial",
+        plan_st_t: "Starter",
+        plan_st_p: "$5 / mo | $49 / yr",
+        plan_st_c: "Tier 1: 5% | Tier 2: 5%",
+        plan_st_1: "Create private live & meeting rooms",
+        plan_st_2: "15 AI/day (20/day on Annual)",
+        plan_st_3: "Unlock AI GONG PASS card",
+        plan_pro_t: "Pro",
+        plan_pro_p: "$10 / mo | $99 / yr",
+        plan_pro_c: "Tier 1: 7% | Tier 2: 5%",
+        plan_pro_1: "Unlimited rooms + password lock",
+        plan_pro_2: "40 AI/day (50/day on Annual)",
+        plan_pro_3: "PRO Verified badge",
+        plan_vip_t: "VIP Elite",
+        plan_vip_p: "$15 / mo | $149 / yr",
+        plan_vip_c: "Tier 1: 15% | Tier 2: 10%",
+        plan_vip_1: "Pin VIPA deal room on homepage",
+        plan_vip_2: "80 AI/day (100/day on Annual)",
+        plan_vip_3: "Full VIP ELITE Gold Card",
+        btn_open: "Open",
+        btn_select: "Choose Plan",
+        footer_note: "AI GONG PAY (aigongpay.store) • Annual members keep full commission rates all year; unpaid monthly renewals drop to 50% across tiers."
+      },
+      zh: {
+        langNames: { th: "泰语", en: "英语", zh: "中文", ja: "日语", ko: "韩语", vi: "越南语", hi: "印地语", ar: "阿拉伯语" },
+        themeDark: "黑金主题",
+        themeWhite: "白金主题",
+        nav_home: "首页",
+        nav_live: "直播与会议",
+        nav_ai: "AI与翻译",
+        nav_store: "eSIM与流媒体",
+        nav_pricing: "套餐与收益",
+        nav_dashboard: "会员卡",
+        nav_payment: "USDT支付",
+        nav_affiliate: "推广联盟",
+        nav_help: "规则指南",
+        nav_admin: "管理员",
+        nav_auth: "登录 / 注册",
+        hero_badge: "一份套餐同时畅享直播会议与8国语言AI助手",
+        hero_title: "全球直播、商务会议与AI智能协作平台",
+        hero_sub: "开启跨国直播与视频会议，内置8国语言AI翻译、AI GONG PASS数字金卡、eSIM与流媒体商城及双层USDT推广奖励。",
+        cta_start: "免费注册体验",
+        cta_live: "进入直播与会议大厅",
+        quota_title: "前100名免费30天Starter体验名额",
+        quota_count: "剩余 32 / 100 名额",
+        sec_services: "平台核心服务矩阵",
+        srv_live_t: "高清直播与私密会议室",
+        srv_live_d: "支持视频连线、屏幕共享、VIPA商务置顶及8语言会议纪要。",
+        srv_ai_t: "AI助手与8国语言同传翻译",
+        srv_ai_d: "一键生成直播脚本、回复海外客户并即时互译8种语言。",
+        srv_store_t: "eSIM与流媒体数字商城",
+        srv_store_d: "使用USDT购买全球旅游eSIM及Netflix会员码，按班次快速交付。",
+        srv_pass_t: "AI GONG PASS 尊享金卡",
+        srv_pass_d: "认证数字会员卡，解锁双层推荐佣金收益权限。",
+        recap_title: "直播与会议8语言智能纪要服务（2 USDT / 场）",
+        recap_desc: "整理本场直播或会议核心要点，一键同步翻译为全部8种语言。",
+        recap_btn: "开通 2 USDT 会议总结",
+        sec_plans: "月付及年付会员套餐",
+        plan_free_t: "免费版 (Free)",
+        plan_free_p: "$0",
+        plan_free_c: "无推荐佣金 (0%)",
+        plan_free_1: "观看公开直播间",
+        plan_free_2: "每日 5 次 AI 问答",
+        plan_free_3: "前100名享30天Starter体验",
+        plan_st_t: "Starter 入门版",
+        plan_st_p: "$5 / 月 | $49 / 年",
+        plan_st_c: "一代佣金: 5% | 二代佣金: 5%",
+        plan_st_1: "创建私密直播与会议室",
+        plan_st_2: "每日15次AI（年付每日20次）",
+        plan_st_3: "解锁 AI GONG PASS 会员卡",
+        plan_pro_t: "Pro 专业版",
+        plan_pro_p: "$10 / 月 | $99 / 年",
+        plan_pro_c: "一代佣金: 7% | 二代佣金: 5%",
+        plan_pro_1: "无限次开播 + 房间密码锁",
+        plan_pro_2: "每日40次AI（年付每日50次）",
+        plan_pro_3: "PRO 认证徽章",
+        plan_vip_t: "VIP Elite 至尊版",
+        plan_vip_p: "$15 / 月 | $149 / 年",
+        plan_vip_c: "一代佣金: 15% | 二代佣金: 10%",
+        plan_vip_1: "首页置顶 VIPA 商务洽谈室",
+        plan_vip_2: "每日80次AI（年付每日100次）",
+        plan_vip_3: "尊享 VIP ELITE 纯金卡",
+        btn_open: "立即进入",
+        btn_select: "选择此套餐",
+        footer_note: "AI GONG PAY (aigongpay.store) • 年付会员全年享受全额佣金比例；月付会员次月未续费则全层级佣金减半。"
+      },
+      ja: {
+        langNames: { th: "タイ語", en: "英語", zh: "中国語", ja: "日本語", ko: "韓国語", vi: "ベトナム語", hi: "ヒンディー語", ar: "アラビア語" },
+        themeDark: "ブラック＆ゴールド",
+        themeWhite: "ホワイト＆ゴールド",
+        nav_home: "ホーム",
+        nav_live: "ライブ・会議室",
+        nav_ai: "AI・8言語翻訳",
+        nav_store: "eSIM・動画ストア",
+        nav_pricing: "プラン・報酬",
+        nav_dashboard: "会員カード",
+        nav_payment: "USDT決済",
+        nav_affiliate: "紹介プログラム",
+        nav_help: "ガイド・規約",
+        nav_admin: "管理者",
+        nav_auth: "ログイン / 新規登録",
+        hero_badge: "1つの契約でライブ配信・Web会議と8言語AIアシスタントの両方が使える",
+        hero_title: "グローバルライブ配信・ビジネス会議＆AIプラットフォーム",
+        hero_sub: "8言語AI翻訳付きのライブ配信・国際会議、AI GONG PASSデジタルカード、eSIM・動画コードストア、2段階USDT紹介報酬をひとつに。",
+        cta_start: "無料で会員登録",
+        cta_live: "ライブ・会議ハブへ",
+        quota_title: "先着100名限定 Starterプラン30日間無料枠",
+        quota_count: "残り 32 / 100 名",
+        sec_services: "プラットフォーム主要機能",
+        srv_live_t: "ライブ配信・プライベート会議室",
+        srv_live_d: "ビデオ通話、画面共有、VIPA商談ルーム固定表示、8言語議事録作成に対応。",
+        srv_ai_t: "AIアシスタント＆8言語翻訳",
+        srv_ai_d: "配信台本の作成、海外顧客への返信、8言語のリアルタイム翻訳を即座に実行。",
+        srv_store_t: "eSIM・ストリーミングストア",
+        srv_store_d: "海外旅行用eSIMやNetflixコードをUSDTで購入可能。確認後迅速にお届けします。",
+        srv_pass_t: "AI GONG PASS ゴールドカード",
+        srv_pass_d: "会員ランクを証明するデジタルカード。2段階の紹介報酬プログラムを有効化。",
+        recap_title: "ライブ・会議 8言語AI議事録サービス（2 USDT / 回）",
+        recap_desc: "配信や会議の重要ポイントを要約し、8言語すべてに一括翻訳して共有できます。",
+        recap_btn: "2 USDT で議事録を作成",
+        sec_plans: "月額・年額メンバーシッププラン",
+        plan_free_t: "フリープラン (Free)",
+        plan_free_p: "$0",
+        plan_free_c: "紹介報酬なし (0%)",
+        plan_free_1: "公開ライブ配信の視聴",
+        plan_free_2: "AI利用 1日5回まで",
+        plan_free_3: "先着100名はStarter30日間無料",
+        plan_st_t: "スターター (Starter)",
+        plan_st_p: "$5 / 月 | $49 / 年",
+        plan_st_c: "1段目: 5% | 2段目: 5%",
+        plan_st_1: "専用ライブ・会議室の作成",
+        plan_st_2: "AI 1日15回（年額は1日20回）",
+        plan_st_3: "AI GONG PASS カード発行",
+        plan_pro_t: "プロ (Pro)",
+        plan_pro_p: "$10 / 月 | $99 / 年",
+        plan_pro_c: "1段目: 7% | 2段目: 5%",
+        plan_pro_1: "ルーム作成無制限＋パスワード保護",
+        plan_pro_2: "AI 1日40回（年額は1日50回）",
+        plan_pro_3: "PRO 認証バッジ付与",
+        plan_vip_t: "VIPエリート (VIP Elite)",
+        plan_vip_p: "$15 / 月 | $149 / 年",
+        plan_vip_c: "1段目: 15% | 2段目: 10%",
+        plan_vip_1: "トップページにVIPA商談室を固定表示",
+        plan_vip_2: "AI 1日80回（年額は1日100回）",
+        plan_vip_3: "最上位 VIP ELITE ゴールドカード",
+        btn_open: "開く",
+        btn_select: "このプランを選ぶ",
+        footer_note: "AI GONG PAY (aigongpay.store) • 年額会員は年間を通じて満額報酬を維持。月額会員が翌月未更新の場合は全階層の報酬率が半分になります。"
+      },
+      ko: {
+        langNames: { th: "태국어", en: "영어", zh: "중국어", ja: "일본어", ko: "한국어", vi: "베트남어", hi: "힌디어", ar: "아랍어" },
+        themeDark: "블랙 & 골드",
+        themeWhite: "화이트 & 골드",
+        nav_home: "홈",
+        nav_live: "라이브 및 회의",
+        nav_ai: "AI 및 번역",
+        nav_store: "eSIM 및 스트리밍",
+        nav_pricing: "요금제 및 수익",
+        nav_dashboard: "멤버십 카드",
+        nav_payment: "USDT 결제",
+        nav_affiliate: "추천 프로그램",
+        nav_help: "가이드 및 규정",
+        nav_admin: "관리자",
+        nav_auth: "로그인 / 회원가입",
+        hero_badge: "단 하나의 요금제로 라이브 회의와 8개국어 AI 비서를 동시에 이용",
+        hero_title: "글로벌 라이브 스트리밍, 비즈니스 회의 및 AI 플랫폼",
+        hero_sub: "8개국어 AI 통번역이 결합된 라이브·화상회의, AI GONG PASS 디지털 카드, eSIM·스트리밍 스토어, 2단계 USDT 추천 보상을 한곳에서 누리세요.",
+        cta_start: "무료 회원가입 시작",
+        cta_live: "라이브 및 회의실 입장",
+        quota_title: "선착순 100명 Starter 30일 무료 체험 혜택",
+        quota_count: "남은 인원 32 / 100명",
+        sec_services: "플랫폼 핵심 서비스",
+        srv_live_t: "라이브 방송 및 프라이빗 회의실",
+        srv_live_d: "화상 회의, 화면 공유, VIPA 비즈니스룸 상단 고정 및 8개국어 회의록 지원.",
+        srv_ai_t: "AI 비서 및 8개국어 번역기",
+        srv_ai_d: "라이브 대본 작성, 해외 고객 응대, 8개 언어 실시간 번역을 즉시 처리합니다.",
+        srv_store_t: "eSIM 및 스트리밍 스토어",
+        srv_store_d: "해외여행용 eSIM과 넷플릭스 코드를 USDT로 간편 구매하고 순차 발송받으세요.",
+        srv_pass_t: "AI GONG PASS 골드 카드",
+        srv_pass_d: "회원 등급을 인증하는 디지털 카드로 2단계 추천 커미션 수익을 활성화합니다.",
+        recap_title: "라이브 및 회의 8개국어 AI 요약 서비스 (회당 2 USDT)",
+        recap_desc: "진행한 라이브나 회의의 핵심 내용을 정리해 8개 언어로 한 번에 번역해 드립니다.",
+        recap_btn: "2 USDT 회의 요약 이용",
+        sec_plans: "월간 및 연간 멤버십 요금제",
+        plan_free_t: "무료 회원 (Free)",
+        plan_free_p: "$0",
+        plan_free_c: "추천 커미션 없음 (0%)",
+        plan_free_1: "공개 라이브 방송 시청",
+        plan_free_2: "일일 AI 질문 5회 제공",
+        plan_free_3: "선착순 100명 Starter 30일 무료",
+        plan_st_t: "스타터 (Starter)",
+        plan_st_p: "$5 / 월 | $49 / 년",
+        plan_st_c: "1단계: 5% | 2단계: 5%",
+        plan_st_1: "개인 라이브 및 회의실 개설",
+        plan_st_2: "일일 AI 15회 (연간 결제 시 20회)",
+        plan_st_3: "AI GONG PASS 카드 잠금 해제",
+        plan_pro_t: "프로 (Pro)",
+        plan_pro_p: "$10 / 月 | $99 / 年",
+        plan_pro_c: "1단계: 7% | 2단계: 5%",
+        plan_pro_1: "무제한 방 개설 + 비밀번호 잠금",
+        plan_pro_2: "일일 AI 40회 (연간 결제 시 50회)",
+        plan_pro_3: "PRO 인증 배지 부여",
+        plan_vip_t: "VIP 엘리트 (VIP Elite)",
+        plan_vip_p: "$15 / 월 | $149 / 년",
+        plan_vip_c: "1단계: 15% | 2단계: 10%",
+        plan_vip_1: "메인 화면 VIPA 비즈니스룸 상단 고정",
+        plan_vip_2: "일일 AI 80회 (연간 결제 시 100회)",
+        plan_vip_3: "최상위 VIP ELITE 골드 카드",
+        btn_open: "열기",
+        btn_select: "요금제 선택",
+        footer_note: "AI GONG PAY (aigongpay.store) • 연간 회원은 1년 내내 100% 커미션 요율이 유지되며, 월간 회원이 다음 달 미갱신 시 모든 단계 커미션이 절반으로 조정됩니다."
+      },
+      vi: {
+        langNames: { th: "Tiếng Thái", en: "Tiếng Anh", zh: "Tiếng Trung", ja: "Tiếng Nhật", ko: "Tiếng Hàn", vi: "Tiếng Việt", hi: "Tiếng Hindi", ar: "Tiếng Ả Rập" },
+        themeDark: "Đen & Vàng Kim",
+        themeWhite: "Trắng & Vàng Kim",
+        nav_home: "Trang chủ",
+        nav_live: "Livestream & Phòng họp",
+        nav_ai: "AI & Dịch thuật",
+        nav_store: "Cửa hàng eSIM & Phim",
+        nav_pricing: "Gói & Thu nhập",
+        nav_dashboard: "Thẻ thành viên",
+        nav_payment: "Thanh toán USDT",
+        nav_affiliate: "Giới thiệu bạn bè",
+        nav_help: "Hướng dẫn & Quy định",
+        nav_admin: "Quản trị viên",
+        nav_auth: "Đăng nhập / Đăng ký",
+        hero_badge: "Một gói cước duy nhất cho cả Livestream Họp trực tuyến & Trợ lý AI 8 ngôn ngữ",
+        hero_title: "Nền tảng Livestream, Phòng họp Doanh nghiệp & AI Toàn cầu",
+        hero_sub: "Tổ chức livestream và họp xuyên biên giới tích hợp AI dịch 8 ngôn ngữ, thẻ số AI GONG PASS, cửa hàng eSIM & mã xem phim, cùng hoa hồng USDT 2 tầng.",
+        cta_start: "Đăng ký miễn phí ngay",
+        cta_live: "Vào khu vực Livestream & Họp",
+        quota_title: "Ưu đãi dùng thử Starter 30 ngày (100 người đầu tiên)",
+        quota_count: "Còn lại 32 / 100 suất",
+        sec_services: "Dịch vụ cốt lõi trên hệ thống",
+        srv_live_t: "Livestream & Phòng họp riêng tư",
+        srv_live_d: "Họp video, chia sẻ màn hình, ghim phòng giao dịch VIPA và tóm tắt cuộc họp 8 ngôn ngữ.",
+        srv_ai_t: "Trợ lý AI & Phiên dịch 8 ngôn ngữ",
+        srv_ai_d: "Viết kịch bản livestream, trả lời khách quốc tế và dịch thuật 8 ngôn ngữ tức thì.",
+        srv_store_t: "Cửa hàng eSIM & Streaming",
+        srv_store_d: "Mua eSIM du lịch và mã Netflix bằng USDT, giao mã nhanh chóng theo phiên xử lý.",
+        srv_pass_t: "Thẻ vàng AI GONG PASS",
+        srv_pass_d: "Thẻ thành viên kỹ thuật số xác thực cấp độ và mở khóa hoa hồng giới thiệu 2 tầng.",
+        recap_title: "Dịch vụ tóm tắt Livestream & Cuộc họp 8 ngôn ngữ (2 USDT / phiên)",
+        recap_desc: "Ghi lại các ý chính trong buổi họp hoặc livestream và dịch sang cả 8 ngôn ngữ chỉ với một lần bấm.",
+        recap_btn: "Dùng tóm tắt 2 USDT",
+        sec_plans: "Các gói thành viên Tháng & Năm",
+        plan_free_t: "Miễn phí (Free)",
+        plan_free_p: "$0",
+        plan_free_c: "Không nhận hoa hồng (0%)",
+        plan_free_1: "Xem các phòng livestream công khai",
+        plan_free_2: "5 lượt dùng AI mỗi ngày",
+        plan_free_3: "100 người đầu dùng thử Starter 30 ngày",
+        plan_st_t: "Starter",
+        plan_st_p: "$5 / tháng | $49 / năm",
+        plan_st_c: "Tầng 1: 5% | Tầng 2: 5%",
+        plan_st_1: "Tạo phòng livestream & họp riêng tư",
+        plan_st_2: "15 lượt AI/ngày (20 lượt/ngày gói Năm)",
+        plan_st_3: "Mở khóa thẻ AI GONG PASS",
+        plan_pro_t: "Pro",
+        plan_pro_p: "$10 / tháng | $99 / năm",
+        plan_pro_c: "Tầng 1: 7% | Tầng 2: 5%",
+        plan_pro_1: "Tạo phòng không giới hạn + khóa mật khẩu",
+        plan_pro_2: "40 lượt AI/ngày (50 lượt/ngày gói Năm)",
+        plan_pro_3: "Huy hiệu xác thực PRO Verified",
+        plan_vip_t: "VIP Elite",
+        plan_vip_p: "$15 / tháng | $149 / năm",
+        plan_vip_c: "Tầng 1: 15% | Tầng 2: 10%",
+        plan_vip_1: "Ghim phòng giao dịch VIPA lên trang đầu",
+        plan_vip_2: "80 lượt AI/ngày (100 lượt/ngày gói Năm)",
+        plan_vip_3: "Thẻ vàng VIP ELITE toàn quyền",
+        btn_open: "Mở ngay",
+        btn_select: "Chọn gói này",
+        footer_note: "AI GONG PAY (aigongpay.store) • Gói năm hưởng trọn mức hoa hồng cả năm; gói tháng nếu không gia hạn kỳ tiếp theo sẽ giảm một nửa tỷ lệ hoa hồng ở mọi tầng."
+      },
+      hi: {
+        langNames: { th: "थाई", en: "अंग्रेज़ी", zh: "चीनी", ja: "जापानी", ko: "कोरियाई", vi: "वियतनामी", hi: "हिन्दी", ar: "अरबी" },
+        themeDark: "काला और सुनहरा",
+        themeWhite: "सफ़ेद और सुनहरा",
+        nav_home: "होम",
+        nav_live: "लाइव और मीटिंग",
+        nav_ai: "AI और अनुवाद",
+        nav_store: "eSIM और स्ट्रीमिंग",
+        nav_pricing: "प्लान और कमाई",
+        nav_dashboard: "सदस्य कार्ड",
+        nav_payment: "USDT भुगतान",
+        nav_affiliate: "रेफरल नेटवर्क",
+        nav_help: "नियम और सहायता",
+        nav_admin: "एडमिन",
+        nav_auth: "लॉगिन / रजिस्टर",
+        hero_badge: "एक ही प्लान में लाइव मीटिंग और 8-भाषा AI सहायक दोनों का उपयोग करें",
+        hero_title: "ग्लोबल लाइव स्ट्रीमिंग, बिज़नेस मीटिंग और AI प्लेटफ़ॉर्म",
+        hero_sub: "8-भाषा AI अनुवाद के साथ लाइव स्ट्रीम और अंतरराष्ट्रीय मीटिंग करें, AI GONG PASS कार्ड, eSIM व स्ट्रीमिंग स्टोर और 2-स्तरीय USDT कमीशन पाएं।",
+        cta_start: "मुफ़्त सदस्यता शुरू करें",
+        cta_live: "लाइव और मीटिंग हब खोलें",
+        quota_title: "पहले 100 सदस्यों के लिए 30-दिन का Starter ट्रायल कोटा",
+        quota_count: "32 / 100 स्थान शेष",
+        sec_services: "प्लेटफ़ॉर्म की मुख्य सेवाएं",
+        srv_live_t: "लाइव स्ट्रीम और निजी मीटिंग रूम",
+        srv_live_d: "वीडियो मीटिंग, स्क्रीन शेयर, VIPA डील रूम पिनिंग और 8-भाषा मीटिंग सारांश।",
+        srv_ai_t: "AI सहायक और 8-भाषा अनुवादक",
+        srv_ai_d: "लाइव स्क्रिप्ट लिखें, विदेशी ग्राहकों को जवाब दें और 8 भाषाओं में तुरंत अनुवाद करें।",
+        srv_store_t: "eSIM और स्ट्रीमिंग स्टोर",
+        srv_store_d: "USDT से ट्रैवल eSIM और Netflix डिजिटल कोड खरीदें, निर्धारित चक्र में तेज़ डिलीवरी।",
+        srv_pass_t: "AI GONG PASS गोल्ड कार्ड",
+        srv_pass_d: "डिजिटल सदस्यता कार्ड जो 2-स्तरीय रेफरल कमीशन अनलॉक करता है।",
+        recap_title: "8-भाषा लाइव और मीटिंग सारांश सेवा (2 USDT / सत्र)",
+        recap_desc: "अपने लाइव या मीटिंग के मुख्य बिंदुओं को सहेजें और एक साथ सभी 8 भाषाओं में अनुवाद पाएं।",
+        recap_btn: "2 USDT सारांश प्राप्त करें",
+        sec_plans: "मासिक और वार्षिक सदस्यता प्लान",
+        plan_free_t: "फ़्री प्लान (Free)",
+        plan_free_p: "$0",
+        plan_free_c: "कोई रेफरल कमीशन नहीं (0%)",
+        plan_free_1: "सार्वजनिक लाइव स्ट्रीम देखें",
+        plan_free_2: "प्रतिदिन 5 AI प्रश्न",
+        plan_free_3: "पहले 100 को 30-दिन Starter ट्रायल",
+        plan_st_t: "स्टार्टर (Starter)",
+        plan_st_p: "$5 / माह | $49 / वर्ष",
+        plan_st_c: "स्तर 1: 5% | स्तर 2: 5%",
+        plan_st_1: "निजी लाइव और मीटिंग रूम बनाएं",
+        plan_st_2: "15 AI/दिन (वार्षिक पर 20/दिन)",
+        plan_st_3: "AI GONG PASS कार्ड अनलॉक",
+        plan_pro_t: "प्रो (Pro)",
+        plan_pro_p: "$10 / माह | $99 / वर्ष",
+        plan_pro_c: "स्तर 1: 7% | स्तर 2: 5%",
+        plan_pro_1: "असीमित रूम + पासवर्ड लॉक",
+        plan_pro_2: "40 AI/दिन (वार्षिक पर 50/दिन)",
+        plan_pro_3: "PRO सत्यापित बैज",
+        plan_vip_t: "VIP एलीट (VIP Elite)",
+        plan_vip_p: "$15 / माह | $149 / वर्ष",
+        plan_vip_c: "स्तर 1: 15% | स्तर 2: 10%",
+        plan_vip_1: "होमपेज पर VIPA डील रूम पिन करें",
+        plan_vip_2: "80 AI/दिन (वार्षिक पर 100/दिन)",
+        plan_vip_3: "पूर्ण VIP ELITE गोल्ड कार्ड",
+        btn_open: "खोलें",
+        btn_select: "यह प्लान चुनें",
+        footer_note: "AI GONG PAY (aigongpay.store) • वार्षिक सदस्यों को पूरे वर्ष पूरा कमीशन मिलता है; अगला महीना न चुकाने वाले मासिक सदस्यों का कमीशन सभी स्तरों पर आधा हो जाता है।"
+      },
+      ar: {
+        langNames: { th: "التايلاندية", en: "الإنجليزية", zh: "الصينية", ja: "اليابانية", ko: "الكورية", vi: "الفيتنامية", hi: "الهندية", ar: "العربية" },
+        themeDark: "أسود وذهبي",
+        themeWhite: "أبيض وذهبي",
+        nav_home: "الرئيسية",
+        nav_live: "البث المباشر والاجتماعات",
+        nav_ai: "الذكاء الاصطناعي والترجمة",
+        nav_store: "متجر eSIM والبث",
+        nav_pricing: "الباقات والأرباح",
+        nav_dashboard: "بطاقة العضوية",
+        nav_payment: "الدفع عبر USDT",
+        nav_affiliate: "نظام الإحالة",
+        nav_help: "الدليل والقوانين",
+        nav_admin: "الإدارة",
+        nav_auth: "دخول / تسجيل",
+        hero_badge: "اشتراك واحد يجمع بين البث المباشر والاجتماعات ومساعد الذكاء الاصطناعي بـ 8 لغات",
+        hero_title: "منصة البث المباشر واجتماعات الأعمال والذكاء الاصطناعي العالمية",
+        hero_sub: "أنشئ غرف بث مباشر واجتماعات دولية مع ترجمة فورية بـ 8 لغات، وبطاقة AI GONG PASS الذهبية، ومتجر eSIM وأكواد البث، ومكافآت إحالة من مستويين عبر USDT.",
+        cta_start: "ابدأ العضوية المجانية",
+        cta_live: "دخول مركز البث والاجتماعات",
+        quota_title: "حصة التجربة المجانية لباقة Starter لمدة 30 يوماً (لأول 100 مشترك)",
+        quota_count: "متبقي 32 / 100 مقعد",
+        sec_services: "الخدمات الأساسية في المنصة",
+        srv_live_t: "البث المباشر وغرف الاجتماعات الخاصة",
+        srv_live_d: "اجتماعات فيديو ومشاركة شاشة وتثبيت غرف صفقات VIPA مع ملخصات بـ 8 لغات.",
+        srv_ai_t: "مساعد الذكاء الاصطناعي ومترجم 8 لغات",
+        srv_ai_d: "كتابة نصوص البث والرد على العملاء الدوليين والترجمة الفورية بـ 8 لغات.",
+        srv_store_t: "متجر eSIM وخدمات البث",
+        srv_store_d: "اطلب شرائح eSIM للسفر وأكواد Netflix عبر USDT مع تسليم سريع حسب جدول النظام.",
+        srv_pass_t: "بطاقة AI GONG PASS الذهبية",
+        srv_pass_d: "بطاقة عضوية رقمية معتمدة تفعّل أرباح عمولات الإحالة من مستويين.",
+        recap_title: "خدمة تلخيص البث والاجتماعات بـ 8 لغات (2 USDT / جلسة)",
+        recap_desc: "احفظ أهم نقاط جلستك أو اجتماعك واحصل على ملخص مترجم إلى جميع اللغات الثماني دفعة واحدة.",
+        recap_btn: "اطلب ملخص 2 USDT",
+        sec_plans: "باقات العضوية الشهرية والسنوية",
+        plan_free_t: "الباقة المجانية (Free)",
+        plan_free_p: "$0",
+        plan_free_c: "بدون عمولة إحالة (0%)",
+        plan_free_1: "مشاهدة غرف البث المباشر العامة",
+        plan_free_2: "5 استفسارات AI يومياً",
+        plan_free_3: "أول 100 عضو يحصلون على تجربة Starter لـ 30 يوماً",
+        plan_st_t: "ستارتر (Starter)",
+        plan_st_p: "$5 / شهرياً | $49 / سنوياً",
+        plan_st_c: "المستوى الأول: 5% | المستوى الثاني: 5%",
+        plan_st_1: "إنشاء غرف بث مباشر واجتماعات خاصة",
+        plan_st_2: "15 طلب AI يومياً (20 يومياً للسنوي)",
+        plan_st_3: "تفعيل بطاقة AI GONG PASS",
+        plan_pro_t: "برو (Pro)",
+        plan_pro_p: "$10 / شهرياً | $99 / سنوياً",
+        plan_pro_c: "المستوى الأول: 7% | المستوى الثاني: 5%",
+        plan_pro_1: "غرف غير محدودة + قفل بكلمة مرور",
+        plan_pro_2: "40 طلب AI يومياً (50 يومياً للسنوي)",
+        plan_pro_3: "شارة التوثيق PRO Verified",
+        plan_vip_t: "VIP إيليت (VIP Elite)",
+        plan_vip_p: "$15 / شهرياً | $149 / سنوياً",
+        plan_vip_c: "المستوى الأول: 15% | المستوى الثاني: 10%",
+        plan_vip_1: "تثبيت غرفة صفقات VIPA في الصفحة الرئيسية",
+        plan_vip_2: "80 طلب AI يومياً (100 يومياً للسنوي)",
+        plan_vip_3: "بطاقة VIP ELITE الذهبية الكاملة",
+        btn_open: "فتح",
+        btn_select: "اختر هذه الباقة",
+        footer_note: "AI GONG PAY (aigongpay.store) • المشترك السنوي يحتفظ بكامل نسبة العمولة طوال العام، أما المشترك الشهري الذي يتأخر عن التجديد في الشهر التالي فتنخفض عمولته إلى النصف في جميع المستويات."
+      }
+    };
+
+    let currentLang = localStorage.getItem("agp_lang") || "th";
+    if (!I18N[currentLang]) currentLang = "th";
+
+    let currentTheme = localStorage.getItem("agp_theme") || "dark-gold";
+
+    function applyTheme(theme) {
+      currentTheme = theme;
+      localStorage.setItem("agp_theme", theme);
+      document.documentElement.setAttribute("data-theme", theme);
+      const dict = I18N[currentLang];
+      const btn = document.getElementById("themeToggle");
+      btn.textContent = theme === "dark-gold" ? dict.themeWhite : dict.themeDark;
+    }
+
+    function renderLangButtons() {
+      const bar = document.getElementById("langBar");
+      const dict = I18N[currentLang];
+      bar.innerHTML = "";
+      LANG_CODES.forEach(code => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "lang-btn" + (code === currentLang ? " active" : "");
+        btn.textContent = dict.langNames[code];
+        btn.onclick = () => applyLanguage(code);
+        bar.appendChild(btn);
+      });
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem("agp_lang", lang);
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+      const dict = I18N[lang];
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      renderLangButtons();
+      applyTheme(currentTheme);
+    }
+
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      applyTheme(currentTheme === "dark-gold" ? "white-gold" : "dark-gold");
+    });
+
+    applyLanguage(currentLang);
+  </script>
+</body>
+</html>
