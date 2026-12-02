@@ -122,6 +122,12 @@
       ar: { name: "العربية", home: "الرئيسية", tabReg: "تسجيل جديد", tabLog: "تسجيل الدخول", regTitle: "إنشاء حساب AI GONG PAY", regSub: "تجربة مجانية لمدة 30 يوماً لباقة Starter لأول 100 مستخدم", logTitle: "تسجيل الدخول إلى AI GONG PAY", logSub: "الوصول إلى الاجتماعات المباشرة والذكاء الاصطناعي بـ 8 لغات", nameLabel: "الاسم الكامل", emailLabel: "البريد الإلكتروني", passLabel: "كلمة المرور", refLabel: "رمز الإحالة (اختياري)", regBtn: "تأكيد التسجيل", logBtn: "دخول", okReg: "تم التسجيل بنجاح! جاري التحويل...", okLog: "تم تسجيل الدخول! جاري التحويل...", errFill: "يرجى ملء جميع الحقول المطلوبة", errAuth: "بيانات الدخول غير صحيحة" }
     };
 
+    const params = new URLSearchParams(window.location.search);
+    const refFromUrl = params.get("ref");
+    if (refFromUrl) {
+      document.getElementById("refCode").value = refFromUrl.trim();
+    }
+
     let currentLang = localStorage.getItem("agp_lang") || "th";
     let currentTheme = localStorage.getItem("agp_theme") || "dark-gold";
     let mode = "register";
