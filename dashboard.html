@@ -3,314 +3,212 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI GONG PAY | AI GONG PASS</title>
+  <title>AI GONG PAY | Member Pass</title>
   <style>
     :root {
-      --bg: #09090b; --card: #121216; --el: #1a1a20; --txt: #f8f5ec; --mut: #b8b09c;
-      --gold: #d4af37; --gold2: #f3d982; --bd: rgba(212,175,55,.35); --btntxt: #09090b;
+      --bg: #0b0b0d;
+      --card: #141418;
+      --subcard: #1c1c22;
+      --text: #f5f5f7;
+      --muted: #a1a1aa;
+      --gold: #d4af37;
+      --border: rgba(212, 175, 55, 0.3);
     }
-    html[data-theme="white-gold"] {
-      --bg: #fcfaf4; --card: #ffffff; --el: #f6f0df; --txt: #1b1811; --mut: #5c5340;
-      --gold: #b88917; --gold2: #d4af37; --bd: rgba(184,137,23,.35); --btntxt: #ffffff;
+    [data-theme="white-gold"] {
+      --bg: #faf8f2;
+      --card: #ffffff;
+      --subcard: #f4f1e8;
+      --text: #18181b;
+      --muted: #52525b;
+      --gold: #b8860b;
+      --border: rgba(184, 134, 11, 0.35);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--txt); line-height: 1.5; }
-    a { text-decoration: none; color: inherit; }
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
-    header { position: sticky; top: 0; z-index: 50; background: var(--card); border-bottom: 1px solid var(--bd); padding: 10px 0; }
-    .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-    .brand { font-weight: 800; font-size: 1.1rem; color: var(--gold); }
-    .btn { padding: 6px 12px; border-radius: 8px; border: 1px solid var(--bd); background: var(--el); color: var(--txt); font-size: .84rem; font-weight: 600; cursor: pointer; }
-    .btn.gold, .btn.active { background: linear-gradient(135deg, var(--gold), var(--gold2)); color: var(--btntxt); font-weight: 700; }
-    .bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--bd); }
-    .nav { background: var(--el); border-bottom: 1px solid var(--bd); padding: 10px 0; }
-    .pass-card { background: linear-gradient(135deg, var(--card), var(--el)); border: 2px solid var(--gold); border-radius: 18px; padding: 20px; margin: 20px 0; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 16px 0; }
-    .stat { background: var(--card); border: 1px solid var(--bd); border-radius: 14px; padding: 14px; }
-    .stat-val { font-size: 1.3rem; font-weight: 800; color: var(--gold); margin-top: 4px; }
-    h1, h2, h3 { color: var(--gold); margin-bottom: 8px; }
-    select, input { padding: 9px 10px; border-radius: 10px; border: 1px solid var(--bd); background: var(--el); color: var(--txt); font-family: inherit; }
-    footer { text-align: center; padding: 20px 0; border-top: 1px solid var(--bd); color: var(--mut); font-size: .84rem; margin-top: 28px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; }
+    header { padding: 14px 16px; border-bottom: 1px solid var(--border); background: var(--card); }
+    .top-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .brand { font-weight: 800; font-size: 1.15rem; color: var(--gold); text-decoration: none; }
+    .btn {
+      padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--subcard); color: var(--text); font-size: 0.82rem; cursor: pointer; text-decoration: none; font-weight: 600;
+    }
+    .btn.gold { background: var(--gold); color: #000; border-color: var(--gold); }
+    .lang-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .nav-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 8px; }
+    .nav-grid a {
+      text-align: center; padding: 9px 8px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--subcard); color: var(--text); text-decoration: none; font-size: 0.84rem; font-weight: 600;
+    }
+    .nav-grid a.active { background: var(--gold); color: #000; }
+    main { max-width: 560px; margin: 22px auto; padding: 0 16px 40px; }
+    .pass-card {
+      background: var(--card); border: 1.5px solid var(--gold); border-radius: 18px;
+      padding: 24px 20px; box-shadow: 0 10px 28px rgba(0,0,0,0.25);
+    }
+    .pass-title { font-size: 1.5rem; font-weight: 800; color: var(--gold); margin-bottom: 8px; letter-spacing: 0.5px; }
+    .user-meta { font-size: 0.92rem; color: var(--muted); line-height: 1.6; margin-bottom: 14px; }
+    .user-meta strong { color: var(--text); }
+    .tier-badge {
+      display: inline-block; background: var(--gold); color: #000; font-weight: 800;
+      font-size: 0.82rem; padding: 6px 14px; border-radius: 8px; margin-bottom: 18px;
+    }
+    .stat-box {
+      background: var(--subcard); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px 16px; margin-bottom: 12px;
+    }
+    .stat-label { font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
+    .stat-val { font-size: 1.35rem; font-weight: 800; color: var(--gold); }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+    .actions a { text-align: center; padding: 11px; border-radius: 10px; font-weight: 700; text-decoration: none; font-size: 0.9rem; }
   </style>
 </head>
 <body>
   <header>
-    <div class="wrap">
-      <div class="row">
-        <a href="index.html" class="brand">AI GONG PAY</a>
-        <div class="row">
-          <button type="button" id="themeBtn" class="btn gold"></button>
-          <a href="auth.html" class="btn" data-i18n="nav_auth"></a>
-        </div>
+    <div class="top-row">
+      <a href="index.html" class="brand">AI GONG PAY</a>
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+        <button id="themeToggle" class="btn gold" type="button">โทนดำ-ทอง</button>
+        <a id="userActionBtn" href="auth.html" class="btn">เข้าสู่ระบบ / สมัครสมาชิก</a>
       </div>
-      <div class="bar" id="langBar"></div>
     </div>
+    <div class="lang-row" id="langBar"></div>
+    <nav class="nav-grid">
+      <a href="index.html" data-i18n="navHome">หน้าโฮม</a>
+      <a href="live-meeting.html" data-i18n="navLive">ไลฟ์สดและห้องประชุม</a>
+      <a href="ai-studio.html" data-i18n="navAi">สตูดิโอ AI และแปลภาษา</a>
+      <a href="digital-store.html" data-i18n="navStore">ร้านค้า eSIM และสตรีมมิ่ง</a>
+      <a href="pricing.html" data-i18n="navPrice">แพ็กเกจและรายได้</a>
+      <a href="dashboard.html" class="active" data-i18n="navPass">การ์ดสมาชิก</a>
+      <a href="payment.html" data-i18n="navPay">ชำระเงิน USDT</a>
+      <a href="affiliate.html" data-i18n="navAff">แนะนำเพื่อน</a>
+      <a href="help.html" data-i18n="navHelp">คู่มือและกติกา</a>
+      <a href="admin.html" data-i18n="navAdmin">แอดมิน</a>
+    </nav>
   </header>
 
-  <nav class="nav">
-    <div class="wrap row">
-      <a href="index.html" class="btn" data-i18n="nav_home"></a>
-      <a href="live-meeting.html" class="btn" data-i18n="nav_live"></a>
-      <a href="ai-studio.html" class="btn" data-i18n="nav_ai"></a>
-      <a href="digital-store.html" class="btn" data-i18n="nav_store"></a>
-      <a href="pricing.html" class="btn" data-i18n="nav_pricing"></a>
-      <a href="dashboard.html" class="btn active" data-i18n="nav_dashboard"></a>
-      <a href="payment.html" class="btn" data-i18n="nav_payment"></a>
-      <a href="affiliate.html" class="btn" data-i18n="nav_affiliate"></a>
-      <a href="help.html" class="btn" data-i18n="nav_help"></a>
-      <a href="admin.html" class="btn" data-i18n="nav_admin"></a>
+  <main>
+    <div class="pass-card">
+      <div class="pass-title">AI GONG PASS</div>
+      <div class="user-meta">
+        <div id="displayNameRow">ชื่อสมาชิก: <strong id="uName">-</strong></div>
+        <div>บัญชี: <strong id="uEmail">-</strong> • โดเมน: <strong>aigongpay.store</strong></div>
+        <div>รหัสสมาชิก: <strong id="uId">-</strong></div>
+      </div>
+      <div class="tier-badge" id="uTier">STARTER • 30-DAY TRIAL</div>
+
+      <div class="stat-box">
+        <div class="stat-label" data-i18n="commLabel">เรทค่าคอมมิชชัน 2 ชั้นปัจจุบัน</div>
+        <div class="stat-val" id="uComm">T1 5% / T2 5%</div>
+      </div>
+
+      <div class="stat-box">
+        <div class="stat-label" data-i18n="aiLabel">โควตา AI ต่อวัน</div>
+        <div class="stat-val" id="uAi">20 / day</div>
+      </div>
+
+      <div class="stat-box">
+        <div class="stat-label" data-i18n="statusLabel">สถานะการต่ออายุ</div>
+        <div class="stat-val" data-i18n="statusOk">ต่ออายุปกติ</div>
+      </div>
+
+      <div class="actions">
+        <a href="pricing.html" class="btn gold" data-i18n="upgradeBtn">อัปเกรดแพ็กเกจ</a>
+        <a href="affiliate.html" class="btn" data-i18n="inviteBtn">คัดลอกลิงก์แนะนำ</a>
+      </div>
     </div>
-  </nav>
-
-  <main class="wrap">
-    <section class="pass-card">
-      <div class="row">
-        <div>
-          <h1 style="margin-bottom:4px;">AI GONG PASS</h1>
-          <div id="memberLabel" style="color:var(--mut);font-size:.9rem;"></div>
-        </div>
-        <div id="planBadge" class="btn gold"></div>
-      </div>
-
-      <div class="grid">
-        <div class="stat">
-          <div style="color:var(--mut);font-size:.82rem;" data-i18n="lbl_comm"></div>
-          <div class="stat-val" id="commVal"></div>
-        </div>
-        <div class="stat">
-          <div style="color:var(--mut);font-size:.82rem;" data-i18n="lbl_quota"></div>
-          <div class="stat-val" id="quotaVal"></div>
-        </div>
-        <div class="stat">
-          <div style="color:var(--mut);font-size:.82rem;" data-i18n="lbl_renew"></div>
-          <div class="stat-val" id="renewVal"></div>
-        </div>
-      </div>
-
-      <div class="row" style="margin-top:12px;">
-        <div class="row" style="flex:1;">
-          <select id="simPlan" onchange="saveSim()">
-            <option value="free">Free ($0)</option>
-            <option value="starter">Starter ($5/mo | $49/yr)</option>
-            <option value="pro">Pro ($10/mo | $99/yr)</option>
-            <option value="vip">VIP Elite ($15/mo | $149/yr)</option>
-          </select>
-          <select id="simCycle" onchange="saveSim()">
-            <option value="monthly" data-i18n="cyc_m"></option>
-            <option value="annual" data-i18n="cyc_y"></option>
-          </select>
-          <select id="simRenew" onchange="saveSim()">
-            <option value="active" data-i18n="ren_ok"></option>
-            <option value="lapsed" data-i18n="ren_no"></option>
-          </select>
-        </div>
-        <a href="payment.html" class="btn gold" data-i18n="btn_go_pay"></a>
-      </div>
-    </section>
   </main>
 
-  <footer>
-    <div class="wrap" data-i18n="footer_txt"></div>
-  </footer>
-
   <script>
-    const CODES = ["th", "en", "zh", "ja", "ko", "vi", "hi", "ar"];
-    const DICT = {
-      th: {
-        names: { th: "ไทย", en: "อังกฤษ", zh: "จีน", ja: "ญี่ปุ่น", ko: "เกาหลี", vi: "เวียดนาม", hi: "ฮินดี", ar: "อาหรับ" },
-        dark: "โทนดำ-ทอง", white: "โทนขาว-ทอง",
-        nav_home: "หน้าโฮม", nav_live: "ไลฟ์สดและห้องประชุม", nav_ai: "สตูดิโอ AI และแปลภาษา",
-        nav_store: "ร้านค้า eSIM และสตรีมมิ่ง", nav_pricing: "แพ็กเกจและรายได้", nav_dashboard: "การ์ดสมาชิก",
-        nav_payment: "ชำระเงิน USDT", nav_affiliate: "แนะนำเพื่อน", nav_help: "คู่มือและกติกา", nav_admin: "แอดมิน",
-        nav_auth: "เข้าสู่ระบบ / สมัครสมาชิก",
-        lbl_comm: "เรทค่าคอมมิชชัน 2 ชั้นปัจจุบัน", lbl_quota: "โควตา AI ต่อวัน", lbl_renew: "สถานะการต่ออายุ",
-        cyc_m: "รอบรายเดือน", cyc_y: "รอบรายปี (เต็มเรทตลอดปี)",
-        ren_ok: "ต่ออายุปกติ", ren_no: "รายเดือนค้างต่ออายุ (ลดเหลือ 50% ทุกชั้น)",
-        btn_go_pay: "ไปหน้าชำระเงิน USDT",
-        member_fmt: "บัญชี: {email} • โดเมน: aigongpay.store",
-        footer_txt: "AI GONG PAY (aigongpay.store) • การ์ดสมาชิกทอง AI GONG PASS"
-      },
-      en: {
-        names: { th: "Thai", en: "English", zh: "Chinese", ja: "Japanese", ko: "Korean", vi: "Vietnamese", hi: "Hindi", ar: "Arabic" },
-        dark: "Black & Gold", white: "White & Gold",
-        nav_home: "Home", nav_live: "Live & Meeting", nav_ai: "AI & Translator",
-        nav_store: "eSIM & Streaming", nav_pricing: "Plans & Rewards", nav_dashboard: "Member Card",
-        nav_payment: "USDT Payment", nav_affiliate: "Affiliate", nav_help: "Guide & Rules", nav_admin: "Admin",
-        nav_auth: "Login / Register",
-        lbl_comm: "Current 2-Tier Commission", lbl_quota: "Daily AI Queries", lbl_renew: "Renewal Status",
-        cyc_m: "Monthly Billing", cyc_y: "Annual Billing (Full Rate All Year)",
-        ren_ok: "Renewed / Active", ren_no: "Monthly Unpaid (50% Across Tiers)",
-        btn_go_pay: "Go to USDT Payment",
-        member_fmt: "Account: {email} • Domain: aigongpay.store",
-        footer_txt: "AI GONG PAY (aigongpay.store) • AI GONG PASS Member Card"
-      },
-      zh: {
-        names: { th: "泰语", en: "英语", zh: "中文", ja: "日语", ko: "韩语", vi: "越南语", hi: "印地语", ar: "阿拉伯语" },
-        dark: "黑金主题", white: "白金主题",
-        nav_home: "首页", nav_live: "直播与会议", nav_ai: "AI与翻译",
-        nav_store: "eSIM与流媒体", nav_pricing: "套餐与收益", nav_dashboard: "会员卡",
-        nav_payment: "USDT支付", nav_affiliate: "推广联盟", nav_help: "规则指南", nav_admin: "管理员",
-        nav_auth: "登录 / 注册",
-        lbl_comm: "当前二级佣金比例", lbl_quota: "每日 AI 额度", lbl_renew: "续费状态",
-        cyc_m: "月付周期", cyc_y: "年付周期（全年全额比例）",
-        ren_ok: "正常有效", ren_no: "月付未续费（全层级减半 50%）",
-        btn_go_pay: "前往 USDT 支付",
-        member_fmt: "账号：{email} • 域名：aigongpay.store",
-        footer_txt: "AI GONG PAY (aigongpay.store) • AI GONG PASS 会员卡"
-      },
-      ja: {
-        names: { th: "タイ語", en: "英語", zh: "中国語", ja: "日本語", ko: "韓国語", vi: "ベトナム語", hi: "ヒンディー語", ar: "アラビア語" },
-        dark: "ブラック＆ゴールド", white: "ホワイト＆ゴールド",
-        nav_home: "ホーム", nav_live: "ライブ・会議室", nav_ai: "AI・8言語翻訳",
-        nav_store: "eSIM・動画ストア", nav_pricing: "プラン・報酬", nav_dashboard: "会員カード",
-        nav_payment: "USDT決済", nav_affiliate: "紹介プログラム", nav_help: "ガイド・規約", nav_admin: "管理者",
-        nav_auth: "ログイン / 新規登録",
-        lbl_comm: "現在の2段階コミッション", lbl_quota: "1日のAI利用回数", lbl_renew: "更新ステータス",
-        cyc_m: "月額プラン", cyc_y: "年額プラン（1年間満額率）",
-        ren_ok: "有効・更新済", ren_no: "月額未更新（全階層50%に減額）",
-        btn_go_pay: "USDT決済へ進む",
-        member_fmt: "アカウント：{email} • ドメイン：aigongpay.store",
-        footer_txt: "AI GONG PAY (aigongpay.store) • AI GONG PASS 会員カード"
-      },
-      ko: {
-        names: { th: "태국어", en: "영어", zh: "중국어", ja: "일본어", ko: "한국어", vi: "베트남어", hi: "힌디어", ar: "아랍어" },
-        dark: "블랙 & 골드", white: "화이트 & 골드",
-        nav_home: "홈", nav_live: "라이브 및 회의", nav_ai: "AI 및 번역",
-        nav_store: "eSIM 및 스트리밍", nav_pricing: "요금제 및 수익", nav_dashboard: "멤버십 카드",
-        nav_payment: "USDT 결제", nav_affiliate: "추천 프로그램", nav_help: "가이드 및 규정", nav_admin: "관리자",
-        nav_auth: "로그인 / 회원가입",
-        lbl_comm: "현재 2단계 커미션", lbl_quota: "일일 AI 사용량", lbl_renew: "갱신 상태",
-        cyc_m: "월간 결제", cyc_y: "연간 결제 (1년 전액 유지)",
-        ren_ok: "정상 갱신", ren_no: "월간 미갱신 (전 단계 50% 적용)",
-        btn_go_pay: "USDT 결제로 이동",
-        member_fmt: "계정: {email} • 도메인: aigongpay.store",
-        footer_txt: "AI GONG PAY (aigongpay.store) • AI GONG PASS 멤버십 카드"
-      },
-      vi: {
-        names: { th: "Tiếng Thái", en: "Tiếng Anh", zh: "Tiếng Trung", ja: "Tiếng Nhật", ko: "Tiếng Hàn", vi: "Tiếng Việt", hi: "Tiếng Hindi", ar: "Tiếng Ả Rập" },
-        dark: "Đen & Vàng Kim", white: "Trắng & Vàng Kim",
-        nav_home: "Trang chủ", nav_live: "Livestream & Phòng họp", nav_ai: "AI & Dịch thuật",
-        nav_store: "Cửa hàng eSIM & Phim", nav_pricing: "Gói & Thu nhập", nav_dashboard: "Thẻ thành viên",
-        nav_payment: "Thanh toán USDT", nav_affiliate: "Giới thiệu bạn bè", nav_help: "Hướng dẫn & Quy định", nav_admin: "Quản trị viên",
-        nav_auth: "Đăng nhập / Đăng ký",
-        lbl_comm: "Hoa hồng 2 tầng hiện tại", lbl_quota: "Lượt AI mỗi ngày", lbl_renew: "Trạng thái gia hạn",
-        cyc_m: "Chu kỳ tháng", cyc_y: "Chu kỳ năm (Giữ trọn tỷ lệ cả năm)",
-        ren_ok: "Đang hoạt động", ren_no: "Chưa gia hạn tháng (Còn 50% mọi tầng)",
-        btn_go_pay: "Đến trang thanh toán USDT",
-        member_fmt: "Tài khoản: {email} • Tên miền: aigongpay.store",
-        footer_txt: "AI GONG PAY (aigongpay.store) • Thẻ hội viên AI GONG PASS"
-      },
-      hi: {
-        names: { th: "थाई", en: "अंग्रेज़ी", zh: "चीनी", ja: "जापानी", ko: "कोरियाई", vi: "वियतनामी", hi: "हिन्दी", ar: "अरबी" },
-        dark: "काला और सुनहरा", white: "सफ़ेद और सुनहरा",
-        nav_home: "होम", nav_live: "लाइव और मीटिंग", nav_ai: "AI और अनुवाद",
-        nav_store: "eSIM और स्ट्रीमिंग", nav_pricing: "प्लान और कमाई", nav_dashboard: "सदस्य कार्ड",
-        nav_payment: "USDT भुगतान", nav_affiliate: "रेफरल नेटवर्क", nav_help: "नियम और सहायता", nav_admin: "एडमिन",
-        nav_auth: "लॉगिन / रजिस्टर",
-        lbl_comm: "वर्तमान 2-टियर कमीशन", lbl_quota: "दैनिक AI प्रश्न", lbl_renew: "नवीनीकरण स्थिति",
-        cyc_m: "मासिक बिलिंग", cyc_y: "वार्षिक बिलिंग (पूरे वर्ष पूर्ण दर)",
-        ren_ok: "सक्रिय / नवीनीकृत", ren_no: "मासिक बकाया (सभी स्तरों पर 50%)",
-        btn_go_pay: "USDT भुगतान पर जाएं",
-        member_fmt: "खाता: {email} • डोमेन: aigongpay.store",
-        footer_txt: "AI GONG PAY (aigongpay.store) • AI GONG PASS सदस्य कार्ड"
-      },
-      ar: {
-        names: { th: "التايلاندية", en: "الإنجليزية", zh: "الصينية", ja: "اليابانية", ko: "الكورية", vi: "الفيتنامية", hi: "الهندية", ar: "العربية" },
-        dark: "أسود وذهبي", white: "أبيض وذهبي",
-        nav_home: "الرئيسية", nav_live: "البث المباشر والاجتماعات", nav_ai: "الذكاء الاصطناعي والترجمة",
-        nav_store: "متجر eSIM والبث", nav_pricing: "الباقات والأرباح", nav_dashboard: "بطاقة العضوية",
-        nav_payment: "الدفع عبر USDT", nav_affiliate: "نظام الإحالة", nav_help: "الدليل والقوانين", nav_admin: "الإدارة",
-        nav_auth: "تسجيل الدخول / إنشاء حساب",
-        lbl_comm: "عمولة المستويين الحالية", lbl_quota: "استعلامات AI اليومية", lbl_renew: "حالة التجديد",
-        cyc_m: "اشتراك شهري", cyc_y: "اشتراك سنوي (كامل النسبة طوال العام)",
-        ren_ok: "ساري / مجدد", ren_no: "غير مجدد شهرياً (50% لكل المستويات)",
-        btn_go_pay: "الانتقال إلى الدفع USDT",
-        member_fmt: "الحساب: {email} • النطاق: aigongpay.store",
-        footer_txt: "AI GONG PAY (aigongpay.store) • بطاقة عضوية AI GONG PASS"
-      }
+    const I18N = {
+      th: { name: "ไทย", navHome: "หน้าโฮม", navLive: "ไลฟ์สดและห้องประชุม", navAi: "สตูดิโอ AI และแปลภาษา", navStore: "ร้านค้า eSIM และสตรีมมิ่ง", navPrice: "แพ็กเกจและรายได้", navPass: "การ์ดสมาชิก", navPay: "ชำระเงิน USDT", navAff: "แนะนำเพื่อน", navHelp: "คู่มือและกติกา", navAdmin: "แอดมิน", commLabel: "เรทค่าคอมมิชชัน 2 ชั้นปัจจุบัน", aiLabel: "โควตา AI ต่อวัน", statusLabel: "สถานะการต่ออายุ", statusOk: "ต่ออายุปกติ", upgradeBtn: "อัปเกรดแพ็กเกจ", inviteBtn: "คัดลอกลิงก์แนะนำ", loginTxt: "เข้าสู่ระบบ / สมัครสมาชิก", logoutTxt: "ออกจากระบบ" },
+      en: { name: "อังกฤษ", navHome: "Home", navLive: "Live & Meeting", navAi: "AI & Translator", navStore: "eSIM & Streaming", navPrice: "Plans & Income", navPass: "Member Pass", navPay: "USDT Payment", navAff: "Affiliate", navHelp: "Guide & Rules", navAdmin: "Admin", commLabel: "Current 2-Tier Commission Rate", aiLabel: "Daily AI Quota", statusLabel: "Renewal Status", statusOk: "Active", upgradeBtn: "Upgrade Plan", inviteBtn: "Referral Link", loginTxt: "Login / Register", logoutTxt: "Logout" },
+      zh: { name: "จีน", navHome: "首页", navLive: "直播与会议", navAi: "AI与翻译", navStore: "eSIM与流媒体", navPrice: "套餐与收益", navPass: "会员卡", navPay: "USDT支付", navAff: "推荐好友", navHelp: "指南与规则", navAdmin: "管理员", commLabel: "当前两级佣金比例", aiLabel: "每日AI额度", statusLabel: "续费状态", statusOk: "正常有效", upgradeBtn: "升级套餐", inviteBtn: "推荐链接", loginTxt: "登录 / 注册", logoutTxt: "退出登录" },
+      ja: { name: "ญี่ปุ่น", navHome: "ホーム", navLive: "ライブ・会議", navAi: "AI・翻訳スタジオ", navStore: "eSIM・配信ストア", navPrice: "プランと収益", navPass: "会員パス", navPay: "USDT決済", navAff: "友達紹介", navHelp: "ガイド・規約", navAdmin: "管理画面", commLabel: "現在の2段階報酬率", aiLabel: "1日のAI利用枠", statusLabel: "更新ステータス", statusOk: "有効", upgradeBtn: "プラン変更", inviteBtn: "紹介リンク", loginTxt: "ログイン / 新規登録", logoutTxt: "ログアウト" },
+      ko: { name: "เกาหลี", navHome: "홈", navLive: "라이브 및 회의", navAi: "AI 및 번역", navStore: "eSIM 및 스트리밍", navPrice: "요금제 및 수익", navPass: "멤버십 패스", navPay: "USDT 결제", navAff: "친구 초대", navHelp: "가이드 및 규정", navAdmin: "관리자", commLabel: "현재 2단계 커미션율", aiLabel: "일일 AI 할당량", statusLabel: "갱신 상태", statusOk: "정상 유지", upgradeBtn: "플랜 업그레이드", inviteBtn: "추천 링크", loginTxt: "로그인 / 회원가입", logoutTxt: "로그아웃" },
+      vi: { name: "เวียดนาม", navHome: "Trang chủ", navLive: "Live & Họp", navAi: "AI & Dịch thuật", navStore: "eSIM & Streaming", navPrice: "Gói & Thu nhập", navPass: "Thẻ thành viên", navPay: "Thanh toán USDT", navAff: "Giới thiệu", navHelp: "Hướng dẫn", navAdmin: "Quản trị", commLabel: "Tỷ lệ hoa hồng 2 tầng", aiLabel: "Hạn mức AI mỗi ngày", statusLabel: "Trạng thái gia hạn", statusOk: "Hoạt động bình thường", upgradeBtn: "Nâng cấp gói", inviteBtn: "Link giới thiệu", loginTxt: "Đăng nhập / Đăng ký", logoutTxt: "Đăng xuất" },
+      hi: { name: "ฮินดี", navHome: "होम", navLive: "लाइव और मीटिंग", navAi: "AI और अनुवाद", navStore: "eSIM और स्ट्रीमिंग", navPrice: "प्लान और आय", navPass: "सदस्य पास", navPay: "USDT भुगतान", navAff: "रेफरल", navHelp: "गाइड और नियम", navAdmin: "एडमिन", commLabel: "वर्तमान 2-स्तरीय कमीशन", aiLabel: "दैनिक AI कोटा", statusLabel: "नवीनीकरण स्थिति", statusOk: "सक्रिय", upgradeBtn: "प्लान अपग्रेड करें", inviteBtn: "रेफरल लिंक", loginTxt: "लॉगिन / रजिस्टर", logoutTxt: "लॉगआउट" },
+      ar: { name: "อาหรับ", navHome: "الرئيسية", navLive: "البث والاجتماعات", navAi: "الذكاء الاصطناعي والترجمة", navStore: "متجر eSIM والبث", navPrice: "الباقات والأرباح", navPass: "بطاقة العضوية", navPay: "الدفع USDT", navAff: "دعوة الأصدقاء", navHelp: "الدليل والقواعد", navAdmin: "الإدارة", commLabel: "نسبة العمولة الحالية", aiLabel: "حصة AI اليومية", statusLabel: "حالة التجديد", statusOk: "نشط", upgradeBtn: "ترقية الباقة", inviteBtn: "رابط الإحالة", loginTxt: "دخول / تسجيل", logoutTxt: "خروج" }
     };
 
-    let lang = localStorage.getItem("agp_lang") || "th";
-    if (!DICT[lang]) lang = "th";
-    let theme = localStorage.getItem("agp_theme") || "dark-gold";
+    let currentLang = localStorage.getItem("agp_lang") || "th";
+    let currentTheme = localStorage.getItem("agp_theme") || "dark-gold";
 
     function loadUser() {
-      const u = JSON.parse(localStorage.getItem("agp_user") || "{}");
-      return {
-        email: u.email || "guest@aigongpay.store",
-        plan: u.plan || "free",
-        billingCycle: u.billingCycle || "monthly",
-        renewed: u.renewed !== false
+      const raw = localStorage.getItem("agp_current_user");
+      const userBtn = document.getElementById("userActionBtn");
+      const d = I18N[currentLang] || I18N.th;
+      if (!raw) {
+        window.location.href = "auth.html";
+        return;
+      }
+      const user = JSON.parse(raw);
+      document.getElementById("uName").textContent = user.name || "Member";
+      document.getElementById("uEmail").textContent = user.email || "-";
+      document.getElementById("uId").textContent = user.id || "AGP-000001";
+      const tier = (user.tier || "Starter").toUpperCase();
+      document.getElementById("uTier").textContent = tier;
+
+      if (tier.includes("VIP")) {
+        document.getElementById("uComm").textContent = "T1 15% / T2 10%";
+        document.getElementById("uAi").textContent = "100 / day";
+      } else if (tier.includes("PRO")) {
+        document.getElementById("uComm").textContent = "T1 7% / T2 5%";
+        document.getElementById("uAi").textContent = "50 / day";
+      } else if (tier.includes("STARTER")) {
+        document.getElementById("uComm").textContent = "T1 5% / T2 5%";
+        document.getElementById("uAi").textContent = "20 / day";
+      } else {
+        document.getElementById("uComm").textContent = "T1 0% / T2 0%";
+        document.getElementById("uAi").textContent = "5 / day";
+      }
+
+      userBtn.textContent = (user.name || user.email) + " (" + d.logoutTxt + ")";
+      userBtn.href = "#";
+      userBtn.onclick = function(e) {
+        e.preventDefault();
+        localStorage.removeItem("agp_current_user");
+        window.location.href = "auth.html";
       };
     }
 
-    function saveSim() {
-      const cur = loadUser();
-      cur.plan = document.getElementById("simPlan").value;
-      cur.billingCycle = document.getElementById("simCycle").value;
-      cur.renewed = document.getElementById("simRenew").value === "active";
-      localStorage.setItem("agp_user", JSON.stringify(cur));
-      renderPass();
-    }
-
-    function renderPass() {
-      const u = loadUser();
-      const d = DICT[lang];
-      document.getElementById("simPlan").value = u.plan;
-      document.getElementById("simCycle").value = u.billingCycle;
-      document.getElementById("simRenew").value = u.renewed ? "active" : "lapsed";
-
-      document.getElementById("memberLabel").textContent = d.member_fmt.replace("{email}", u.email);
-      document.getElementById("planBadge").textContent = `${u.plan.toUpperCase()} • ${u.billingCycle.toUpperCase()}`;
-
-      let t1 = 0, t2 = 0, q = 5;
-      if (u.plan === "starter") { t1 = 5; t2 = 5; q = u.billingCycle === "annual" ? 20 : 15; }
-      else if (u.plan === "pro") { t1 = 7; t2 = 5; q = u.billingCycle === "annual" ? 50 : 40; }
-      else if (u.plan === "vip") { t1 = 15; t2 = 10; q = u.billingCycle === "annual" ? 100 : 80; }
-
-      if (u.billingCycle === "monthly" && !u.renewed) {
-        t1 = t1 / 2;
-        t2 = t2 / 2;
-      }
-
-      document.getElementById("commVal").textContent = `T1 ${t1}% / T2 ${t2}%`;
-      document.getElementById("quotaVal").textContent = `${q} / day`;
-      document.getElementById("renewVal").textContent = (u.billingCycle === "annual" || u.renewed) ? d.ren_ok : d.ren_no;
-    }
-
     function applyTheme(t) {
-      theme = t; localStorage.setItem("agp_theme", t);
+      currentTheme = t;
+      localStorage.setItem("agp_theme", t);
       document.documentElement.setAttribute("data-theme", t);
-      document.getElementById("themeBtn").textContent = t === "dark-gold" ? DICT[lang].white : DICT[lang].dark;
+      document.getElementById("themeToggle").textContent = t === "dark-gold" ? "โทนขาว-ทอง" : "โทนดำ-ทอง";
     }
 
-    function renderLangs() {
-      const bar = document.getElementById("langBar");
-      bar.innerHTML = "";
-      CODES.forEach(c => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "btn" + (c === lang ? " active" : "");
-        b.textContent = DICT[lang].names[c];
-        b.onclick = () => applyLang(c);
-        bar.appendChild(b);
-      });
-    }
-
-    function applyLang(c) {
-      lang = c; localStorage.setItem("agp_lang", c);
-      document.documentElement.lang = c;
-      document.documentElement.dir = c === "ar" ? "rtl" : "ltr";
-      const d = DICT[c];
+    function applyLang(lang) {
+      if (!I18N[lang]) lang = "th";
+      currentLang = lang;
+      localStorage.setItem("agp_lang", lang);
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      const d = I18N[lang];
       document.querySelectorAll("[data-i18n]").forEach(el => {
         const k = el.getAttribute("data-i18n");
         if (d[k]) el.textContent = d[k];
       });
-      renderLangs(); applyTheme(theme); renderPass();
+      renderLangBar();
+      loadUser();
     }
 
-    document.getElementById("themeBtn").addEventListener("click", () => applyTheme(theme === "dark-gold" ? "white-gold" : "dark-gold"));
-    applyLang(lang);
+    function renderLangBar() {
+      const bar = document.getElementById("langBar");
+      bar.innerHTML = "";
+      Object.keys(I18N).forEach(code => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn" + (code === currentLang ? " gold" : "");
+        b.textContent = I18N[code].name;
+        b.onclick = () => applyLang(code);
+        bar.appendChild(b);
+      });
+    }
+
+    document.getElementById("themeToggle").onclick = () => applyTheme(currentTheme === "dark-gold" ? "white-gold" : "dark-gold");
+    applyTheme(currentTheme);
+    applyLang(currentLang);
   </script>
 </body>
 </html>
