@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark-gold">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI GONG PAY | eSIM & Streaming Store</title>
+  <style>
+    :root {
+      --bg: #09090b; --card: #121216; --el: #1a1a20; --txt: #f8f5ec; --mut: #b8b09c;
+      --gold: #d4af37; --gold2: #f3d982; --bd: rgba(212,175,55,.35); --btntxt: #09090b;
+    }
+    html[data-theme="white-gold"] {
+      --bg: #fcfaf4; --card: #ffffff; --el: #f6f0df; --txt: #1b1811; --mut: #5c5340;
+      --gold: #b88917; --gold2: #d4af37; --bd: rgba(184,137,23,.35); --btntxt: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--txt); line-height: 1.5; }
+    a { text-decoration: none; color: inherit; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+    header { position: sticky; top: 0; z-index: 50; background: var(--card); border-bottom: 1px solid var(--bd); padding: 10px 0; }
+    .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .brand { font-weight: 800; font-size: 1.1rem; color: var(--gold); }
+    .btn { padding: 6px 12px; border-radius: 8px; border: 1px solid var(--bd); background: var(--el); color: var(--txt); font-size: .84rem; font-weight: 600; cursor: pointer; }
+    .btn.gold, .btn.active { background: linear-gradient(135deg, var(--gold), var(--gold2)); color: var(--btntxt); font-weight: 700; }
+    .bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--bd); }
+    .nav { background: var(--el); border-bottom: 1px solid var(--bd); padding: 10px 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 20px 0; }
+    .card { background: var(--card); border: 1px solid var(--bd); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    h1, h2, h3 { color: var(--gold); margin-bottom: 8px; }
+    .price { font-size: 1.35rem; font-weight: 800; color: var(--txt); }
+    input { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid var(--bd); background: var(--el); color: var(--txt); margin-bottom: 10px; font-family: inherit; }
+    .order-box { background: var(--card); border: 1px solid var(--gold); border-radius: 16px; padding: 18px; margin-top: 18px; }
+    .out-box { background: var(--el); border: 1px solid var(--gold); border-radius: 12px; padding: 12px; white-space: pre-line; font-size: .9rem; margin-top: 10px; }
+    footer { text-align: center; padding: 20px 0; border-top: 1px solid var(--bd); color: var(--mut); font-size: .84rem; margin-top: 28px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="row">
+        <a href="index.html" class="brand">AI GONG PAY</a>
+        <div class="row">
+          <button type="button" id="themeBtn" class="btn gold"></button>
+          <a href="payment.html" class="btn" data-i18n="nav_payment"></a>
+        </div>
+      </div>
+      <div class="bar" id="langBar"></div>
+    </div>
+  </header>
+
+  <nav class="nav">
+    <div class="wrap row">
+      <a href="index.html" class="btn" data-i18n="nav_home"></a>
+      <a href="live-meeting.html" class="btn" data-i18n="nav_live"></a>
+      <a href="ai-studio.html" class="btn" data-i18n="nav_ai"></a>
+      <a href="digital-store.html" class="btn active" data-i18n="nav_store"></a>
+      <a href="pricing.html" class="btn" data-i18n="nav_pricing"></a>
+      <a href="dashboard.html" class="btn" data-i18n="nav_dashboard"></a>
+      <a href="payment.html" class="btn" data-i18n="nav_payment"></a>
+      <a href="affiliate.html" class="btn" data-i18n="nav_affiliate"></a>
+      <a href="help.html" class="btn" data-i18n="nav_help"></a>
+      <a href="admin.html" class="btn" data-i18n="nav_admin"></a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section style="margin-top:20px;">
+      <h1 data-i18n="pg_title"></h1>
+      <p style="color:var(--mut);" data-i18n="pg_sub"></p>
+    </section>
+
+    <section class="grid" id="productGrid"></section>
+
+    <section class="order-box">
+      <h2 data-i18n="ord_title"></h2>
+      <p style="color:var(--mut);font-size:.9rem;margin-bottom:10px;" id="selectedInfo"></p>
+      <input type="text" id="buyerContact" />
+      <input type="text" id="buyerTx" />
+      <button type="button" class="btn gold" style="width:100%;padding:11px;" onclick="submitOrder()" data-i18n="btn_submit_ord"></button>
+      <div id="ordOut" class="out-box" style="display:none;"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap" data-i18n="footer_txt"></div>
+  </footer>
+
+  <script>
+    const CODES = ["th", "en", "zh", "ja", "ko", "vi", "hi", "ar"];
+    const DICT = {
+      th: {
+        names: { th: "ไทย", en: "อังกฤษ", zh: "จีน", ja: "ญี่ปุ่น", ko: "เกาหลี", vi: "เวียดนาม", hi: "ฮินดี", ar: "อาหรับ" },
+        dark: "โทนดำ-ทอง", white: "โทนขาว-ทอง",
+        nav_home: "หน้าโฮม", nav_live: "ไลฟ์สดและห้องประชุม", nav_ai: "สตูดิโอ AI และแปลภาษา",
+        nav_store: "ร้านค้า eSIM และสตรีมมิ่ง", nav_pricing: "แพ็กเกจและรายได้", nav_dashboard: "การ์ดสมาชิก",
+        nav_payment: "ชำระเงิน USDT", nav_affiliate: "แนะนำเพื่อน", nav_help: "คู่มือและกติกา", nav_admin: "แอดมิน",
+        pg_title: "ร้านค้า eSIM เดินทางและโค้ดสตรีมมิ่ง (ชำระ USDT)",
+        pg_sub: "เลือกแพ็กเกจเน็ต eSIM ต่างประเทศ หรือโค้ด Netflix แล้วแจ้ง TxID เพื่อรอแอดมินจัดส่งตามรอบ",
+        p1_t: "eSIM เอเชีย / ดูไบ 7 วัน", p1_d: "เน็ตเดินทางพร้อมใช้งาน สแกน QR ได้ทันทีหลังแอดมินจัดส่ง", p1_p: "8 USDT",
+        p2_t: "eSIM โกลบอล 15 วัน", p2_d: "เชื่อมต่อหลายประเทศสำหรับสายเดินทางและเจรจาธุรกิจ", p2_p: "15 USDT",
+        p3_t: "โค้ดสตรีมมิ่ง Netflix 1 เดือน", p3_d: "รหัสรับชมดิจิทัล จัดส่งตามรอบการตรวจสอบยอด USDT", p3_p: "6 USDT",
+        p4_t: "โค้ดสตรีมมิ่ง Netflix 3 เดือน", p4_d: "คุ้มค่าสำหรับรับชมต่อเนื่อง ส่งโค้ดตามรอบระบบ", p4_p: "16 USDT",
+        btn_pick: "เลือกรายการนี้",
+        ord_title: "ยืนยันคำสั่งซื้อสินค้าดิจิทัล",
+        sel_fmt: "รายการที่เลือก: {item} ({price})",
+        ph_contact: "อีเมลหรือช่องทางรับ eSIM / โค้ด",
+        ph_tx: "กรอกรหัสธุรกรรม (TxID) การโอน USDT",
+        btn_submit_ord: "ส่งคำสั่งซื้อเข้าระบบ",
+        ord_done: "ส่งคำสั่งซื้อเรียบร้อยแล้ว รอแอดมินตรวจสอบและจัดส่งตามรอบ\nสินค้า: {item} ({price})\nTxID: {tx}",
+        footer_txt: "AI GONG PAY (aigongpay.store) • ร้านค้า eSIM และโค้ดสตรีมมิ่ง ชำระ USDT"
+      },
+      en: {
+        names: { th: "Thai", en: "English", zh: "Chinese", ja: "Japanese", ko: "Korean", vi: "Vietnamese", hi: "Hindi", ar: "Arabic" },
+        dark: "Black & Gold", white: "White & Gold",
+        nav_home: "Home", nav_live: "Live & Meeting", nav_ai: "AI & Translator",
+        nav_store: "eSIM & Streaming", nav_pricing: "Plans & Rewards", nav_dashboard: "Member Card",
+        nav_payment: "USDT Payment", nav_affiliate: "Affiliate", nav_help: "Guide & Rules", nav_admin: "Admin",
+        pg_title: "Travel eSIM & Streaming Codes Store (USDT)",
+        pg_sub: "Choose a travel eSIM or Netflix code, then submit your USDT TxID for scheduled fulfillment.",
+        p1_t: "Asia / Dubai eSIM (7 Days)", p1_d: "Travel data eSIM delivered with QR details after verification.", p1_p: "8 USDT",
+        p2_t: "Global eSIM (15 Days)", p2_d: "Multi-country connectivity for business trips and travel.", p2_p: "15 USDT",
+        p3_t: "Netflix Streaming Code (1 Month)", p3_d: "Digital streaming code fulfilled per batch schedule.", p3_p: "6 USDT",
+        p4_t: "Netflix Streaming Code (3 Months)", p4_d: "Extended digital streaming pass delivered per schedule.", p4_p: "16 USDT",
+        btn_pick: "Select Item",
+        ord_title: "Submit Digital Order",
+        sel_fmt: "Selected Item: {item} ({price})",
+        ph_contact: "Email or contact to receive eSIM / code",
+        ph_tx: "Enter USDT Transaction ID (TxID)",
+        btn_submit_ord: "Submit Order",
+        ord_done: "Order submitted for scheduled fulfillment.\nItem: {item} ({price})\nTxID: {tx}",
+        footer_txt: "AI GONG PAY (aigongpay.store) • eSIM & Streaming Store via USDT"
+      },
+      zh: {
+        names: { th: "泰语", en: "英语", zh: "中文", ja: "日语", ko: "韩语", vi: "越南语", hi: "印地语", ar: "阿拉伯语" },
+        dark: "黑金主题", white: "白金主题",
+        nav_home: "首页", nav_live: "直播与会议", nav_ai: "AI与翻译",
+        nav_store: "eSIM与流媒体", nav_pricing: "套餐与收益", nav_dashboard: "会员卡",
+        nav_payment: "USDT支付", nav_affiliate: "推广联盟", nav_help: "规则指南", nav_admin: "管理员",
+        pg_title: "旅游 eSIM 与流媒体激活码商城（USDT）",
+        pg_sub: "选择境外旅游 eSIM 或 Netflix 激活码，提交 USDT TxID 等待按班次核对发货。",
+        p1_t: "亚洲 / 迪拜 eSIM（7天）", p1_d: "出境上网流量，核对后按班次发送安装信息。", p1_p: "8 USDT",
+        p2_t: "全球通用 eSIM（15天）", p2_d: "适合商务差旅与多国往返上网。", p2_p: "15 USDT",
+        p3_t: "Netflix 流媒体码（1个月）", p3_d: "数字影音激活码，按批次核对发放。", p3_p: "6 USDT",
+        p4_t: "Netflix 流媒体码（3个月）", p4_d: "季度流媒体数字码，按批次发放。", p4_p: "16 USDT",
+        btn_pick: "选择此商品",
+        ord_title: "提交数字商品订单",
+        sel_fmt: "已选商品：{item}（{price}）",
+        ph_contact: "接收 eSIM 或激活码的邮箱/联系方式",
+        ph_tx: "输入 USDT 交易哈希（TxID）",
+        btn_submit_ord: "提交订单",
+        ord_done: "订单已提交，等待按批次核对发货。\n商品：{item}（{price}）\nTxID：{tx}",
+        footer_txt: "AI GONG PAY (aigongpay.store) • USDT eSIM 与流媒体商城"
+      },
+      ja: {
+        names: { th: "タイ語", en: "英語", zh: "中国語", ja: "日本語", ko: "韓国語", vi: "ベトナム語", hi: "ヒンディー語", ar: "アラビア語" },
+        dark: "ブラック＆ゴールド", white: "ホワイト＆ゴールド",
+        nav_home: "ホーム", nav_live: "ライブ・会議室", nav_ai: "AI・8言語翻訳",
+        nav_store: "eSIM・動画ストア", nav_pricing: "プラン・報酬", nav_dashboard: "会員カード",
+        nav_payment: "USDT決済", nav_affiliate: "紹介プログラム", nav_help: "ガイド・規約", nav_admin: "管理者",
+        pg_title: "海外旅行eSIM＆動画コードストア（USDT決済）",
+        pg_sub: "旅行用eSIMやNetflixコードを選び、USDTのTxIDを送信してください。確認枠ごとに順次お届けします。",
+        p1_t: "アジア・ドバイ eSIM（7日間）", p1_d: "渡航先ですぐ使えるデータeSIM。確認後にお送りします。", p1_p: "8 USDT",
+        p2_t: "グローバル eSIM（15日間）", p2_d: "海外出張や複数国移動向けの通信プラン。", p2_p: "15 USDT",
+        p3_t: "Netflix コード（1ヶ月）", p3_d: "デジタル配信コード。確認枠ごとに順次送付。", p3_p: "6 USDT",
+        p4_t: "Netflix コード（3ヶ月）", p4_d: "まとめて使える3ヶ月コード。順次送付。", p4_p: "16 USDT",
+        btn_pick: "この商品を選ぶ",
+        ord_title: "デジタル注文を送信",
+        sel_fmt: "選択中：{item}（{price}）",
+        ph_contact: "eSIMやコードを受け取るメール・連絡先",
+        ph_tx: "USDT送金の TxID を入力",
+        btn_submit_ord: "注文を送信する",
+        ord_done: "注文を受け付けました。確認枠ごとに順次お届けします。\n商品：{item}（{price}）\nTxID：{tx}",
+        footer_txt: "AI GONG PAY (aigongpay.store) • eSIM＆動画コードストア"
+      },
+      ko: {
+        names: { th: "태국어", en: "영어", zh: "중국어", ja: "일본어", ko: "한국어", vi: "베트남어", hi: "힌디어", ar: "아랍어" },
+        dark: "블랙 & 골드", white: "화이트 & 골드",
+        nav_home: "홈", nav_live: "라이브 및 회의", nav_ai: "AI 및 번역",
+        nav_store: "eSIM 및 스트리밍", nav_pricing: "요금제 및 수익", nav_dashboard: "멤버십 카드",
+        nav_payment: "USDT 결제", nav_affiliate: "추천 프로그램", nav_help: "가이드 및 규정", nav_admin: "관리자",
+        pg_title: "해외 eSIM 및 스트리밍 코드 스토어 (USDT)",
+        pg_sub: "여행용 eSIM 또는 넷플릭스 코드를 선택하고 USDT TxID를 제출하면 일정 회차별로 발송됩니다.",
+        p1_t: "아시아 / 두바이 eSIM (7일)", p1_d: "출국 시 유용한 데이터 eSIM, 확인 후 순차 발송.", p1_p: "8 USDT",
+        p2_t: "글로벌 eSIM (15일)", p2_d: "해외 출장 및 다국가 이동용 데이터 플랜.", p2_p: "15 USDT",
+        p3_t: "Netflix 스트리밍 코드 (1개월)", p3_d: "디지털 이용 코드, 정해진 회차별로 발송.", p3_p: "6 USDT",
+        p4_t: "Netflix 스트리밍 코드 (3개월)", p4_d: "3개월 디지털 코드, 정해진 회차별로 발송.", p4_p: "16 USDT",
+        btn_pick: "상품 선택",
+        ord_title: "디지털 주문 접수",
+        sel_fmt: "선택한 상품: {item} ({price})",
+        ph_contact: "eSIM 또는 코드를 받을 이메일/연락처",
+        ph_tx: "USDT 거래 해시(TxID) 입력",
+        btn_submit_ord: "주문 제출",
+        ord_done: "주문이 접수되었습니다. 확인 회차별로 발송됩니다.\n상품: {item} ({price})\nTxID: {tx}",
+        footer_txt: "AI GONG PAY (aigongpay.store) • USDT eSIM 및 스트리밍 스토어"
+      },
+      vi: {
+        names: { th: "Tiếng Thái", en: "Tiếng Anh", zh: "Tiếng Trung", ja: "Tiếng Nhật", ko: "Tiếng Hàn", vi: "Tiếng Việt", hi: "Tiếng Hindi", ar: "Tiếng Ả Rập" },
+        dark: "Đen & Vàng Kim", white: "Trắng & Vàng Kim",
+        nav_home: "Trang chủ", nav_live: "Livestream & Phòng họp", nav_ai: "AI & Dịch thuật",
+        nav_store: "Cửa hàng eSIM & Phim", nav_pricing: "Gói & Thu nhập", nav_dashboard: "Thẻ thành viên",
+        nav_payment: "Thanh toán USDT", nav_affiliate: "Giới thiệu bạn bè", nav_help: "Hướng dẫn & Quy định", nav_admin: "Quản trị viên",
+        pg_title: "Cửa hàng eSIM Du lịch & Mã Streaming (USDT)",
+        pg_sub: "Chọn eSIM du lịch hoặc mã Netflix và gửi TxID USDT để được xử lý giao hàng theo ca.",
+        p1_t: "eSIM Châu Á / Dubai (7 ngày)", p1_d: "Data du lịch, gửi thông tin sau khi đối soát theo ca.", p1_p: "8 USDT",
+        p2_t: "eSIM Quốc tế (15 ngày)", p2_d: "Kết nối nhiều nước cho công tác và du lịch.", p2_p: "15 USDT",
+        p3_t: "Mã Streaming Netflix (1 tháng)", p3_d: "Mã số giao theo đợt kiểm tra thanh toán USDT.", p3_p: "6 USDT",
+        p4_t: "Mã Streaming Netflix (3 tháng)", p4_d: "Mã số 3 tháng giao theo đợt kiểm tra.", p4_p: "16 USDT",
+        btn_pick: "Chọn sản phẩm",
+        ord_title: "Gửi đơn hàng số",
+        sel_fmt: "Đã chọn: {item} ({price})",
+        ph_contact: "Email hoặc liên hệ nhận eSIM / mã",
+        ph_tx: "Nhập mã giao dịch (TxID) USDT",
+        btn_submit_ord: "Gửi đơn hàng",
+        ord_done: "Đã gửi đơn hàng, chờ đối soát và giao theo ca.\nSản phẩm: {item} ({price})\nTxID: {tx}",
+        footer_txt: "AI GONG PAY (aigongpay.store) • Cửa hàng eSIM & Streaming USDT"
+      },
+      hi: {
+        names: { th: "थाई", en: "अंग्रेज़ी", zh: "चीनी", ja: "जापानी", ko: "कोरियाई", vi: "वियतनामी", hi: "हिन्दी", ar: "अरबी" },
+        dark: "काला और सुनहरा", white: "सफ़ेद और सुनहरा",
+        nav_home: "होम", nav_live: "लाइव और मीटिंग", nav_ai: "AI और अनुवाद",
+        nav_store: "eSIM और स्ट्रीमिंग", nav_pricing: "प्लान और कमाई", nav_dashboard: "सदस्य कार्ड",
+        nav_payment: "USDT भुगतान", nav_affiliate: "रेफरल नेटवर्क", nav_help: "नियम और सहायता", nav_admin: "एडमिन",
+        pg_title: "ट्रैवल eSIM और स्ट्रीमिंग कोड स्टोर (USDT)",
+        pg_sub: "ट्रैवल eSIM या Netflix कोड चुनें और निर्धारित चक्र में डिलीवरी के लिए USDT TxID भेजें।",
+        p1_t: "एशिया / दुबई eSIM (7 दिन)", p1_d: "यात्रा डेटा eSIM, सत्यापन चक्र के अनुसार भेजा जाता है।", p1_p: "8 USDT",
+        p2_t: "ग्लोबल eSIM (15 दिन)", p2_d: "बिज़नेस यात्रा और कई देशों के लिए डेटा प्लान।", p2_p: "15 USDT",
+        p3_t: "Netflix कोड (1 महीना)", p3_d: "डिजिटल स्ट्रीमिंग कोड, निर्धारित बैच में डिलीवरी।", p3_p: "6 USDT",
+        p4_t: "Netflix कोड (3 महीने)", p4_d: "3 महीने का डिजिटल कोड, निर्धारित बैच में डिलीवरी।", p4_p: "16 USDT",
+        btn_pick: "आइटम चुनें",
+        ord_title: "डिजिटल ऑर्डर सबमिट करें",
+        sel_fmt: "चयनित आइटम: {item} ({price})",
+        ph_contact: "eSIM या कोड पाने के लिए ईमेल या संपर्क",
+        ph_tx: "USDT ट्रांज़ैक्शन ID (TxID) दर्ज करें",
+        btn_submit_ord: "ऑर्डर भेजें",
+        ord_done: "ऑर्डर दर्ज हो गया है, निर्धारित चक्र में भेजा जाएगा।\nआइटम: {item} ({price})\nTxID: {tx}",
+        footer_txt: "AI GONG PAY (aigongpay.store) • eSIM और स्ट्रीमिंग स्टोर (USDT)"
+      },
+      ar: {
+        names: { th: "التايلاندية", en: "الإنجليزية", zh: "الصينية", ja: "اليابانية", ko: "الكورية", vi: "الفيتنامية", hi: "الهندية", ar: "العربية" },
+        dark: "أسود وذهبي", white: "أبيض وذهبي",
+        nav_home: "الرئيسية", nav_live: "البث المباشر والاجتماعات", nav_ai: "الذكاء الاصطناعي والترجمة",
+        nav_store: "متجر eSIM والبث", nav_pricing: "الباقات والأرباح", nav_dashboard: "بطاقة العضوية",
+        nav_payment: "الدفع عبر USDT", nav_affiliate: "نظام الإحالة", nav_help: "الدليل والقوانين", nav_admin: "الإدارة",
+        pg_title: "متجر eSIM للسفر وأكواد البث (USDT)",
+        pg_sub: "اختر شريحة eSIM للسفر أو كود Netflix وأرسل TxID ليتم التسليم وفق جدول المراجعة.",
+        p1_t: "eSIM آسيا / دبي (7 أيام)", p1_d: "بيانات سفر رقمية تُسلم وفق جدول التحقق.", p1_p: "8 USDT",
+        p2_t: "eSIM عالمي (15 يوماً)", p2_d: "اتصال لعدة دول لرحلات الأعمال والسفر.", p2_p: "15 USDT",
+        p3_t: "كود بث Netflix (شهر واحد)", p3_d: "كود رقمي يُسلم حسب دفعات المراجعة.", p3_p: "6 USDT",
+        p4_t: "كود بث Netflix (3 أشهر)", p4_d: "كود رقمي لمدة 3 أشهر يُسلم حسب الجدول.", p4_p: "16 USDT",
+        btn_pick: "اختر المنتج",
+        ord_title: "إرسال طلب منتج رقمي",
+        sel_fmt: "المنتج المختار: {item} ({price})",
+        ph_contact: "البريد الإلكتروني أو وسيلة استلام eSIM / الكود",
+        ph_tx: "أدخل معرف المعاملة (TxID) لـ USDT",
+        btn_submit_ord: "إرسال الطلب",
+        ord_done: "تم استلام الطلب وسيتم التسليم وفق جدول المراجعة.\nالمنتج: {item} ({price})\nTxID: {tx}",
+        footer_txt: "AI GONG PAY (aigongpay.store) • متجر eSIM وأكواد البث عبر USDT"
+      }
+    };
+
+    let lang = localStorage.getItem("agp_lang") || "th";
+    if (!DICT[lang]) lang = "th";
+    let theme = localStorage.getItem("agp_theme") || "dark-gold";
+    let selectedIdx = 0;
+
+    function getItems(d) {
+      return [
+        { title: d.p1_t, desc: d.p1_d, price: d.p1_p },
+        { title: d.p2_t, desc: d.p2_d, price: d.p2_p },
+        { title: d.p3_t, desc: d.p3_d, price: d.p3_p },
+        { title: d.p4_t, desc: d.p4_d, price: d.p4_p }
+      ];
+    }
+
+    function applyTheme(t) {
+      theme = t; localStorage.setItem("agp_theme", t);
+      document.documentElement.setAttribute("data-theme", t);
+      document.getElementById("themeBtn").textContent = t === "dark-gold" ? DICT[lang].white : DICT[lang].dark;
+    }
+
+    function renderLangs() {
+      const bar = document.getElementById("langBar");
+      bar.innerHTML = "";
+      CODES.forEach(c => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn" + (c === lang ? " active" : "");
+        b.textContent = DICT[lang].names[c];
+        b.onclick = () => applyLang(c);
+        bar.appendChild(b);
+      });
+    }
+
+    function renderStore() {
+      const d = DICT[lang];
+      const items = getItems(d);
+      document.getElementById("productGrid").innerHTML = items.map((it, i) => `
+        <div class="card">
+          <div>
+            <h3>${it.title}</h3>
+            <p style="color:var(--mut);font-size:.88rem;">${it.desc}</p>
+          </div>
+          <div>
+            <div class="price" style="margin-bottom:8px;">${it.price}</div>
+            <button type="button" class="btn gold" style="width:100%;padding:9px;" onclick="pickItem(${i})">${d.btn_pick}</button>
+          </div>
+        </div>
+      `).join("");
+      const cur = items[selectedIdx] || items[0];
+      document.getElementById("selectedInfo").textContent = d.sel_fmt.replace("{item}", cur.title).replace("{price}", cur.price);
+    }
+
+    function pickItem(i) {
+      selectedIdx = i;
+      renderStore();
+      document.getElementById("buyerTx").focus();
+    }
+
+    function submitOrder() {
+      const d = DICT[lang];
+      const cur = getItems(d)[selectedIdx];
+      const contact = document.getElementById("buyerContact").value.trim() || "-";
+      const tx = document.getElementById("buyerTx").value.trim() || "PENDING-STORE";
+      const orders = JSON.parse(localStorage.getItem("agp_orders") || "[]");
+      orders.unshift({ kind: "DIGITAL_STORE", item: cur.title, price: cur.price, contact, tx, status: "pending" });
+      localStorage.setItem("agp_orders", JSON.stringify(orders));
+
+      const out = document.getElementById("ordOut");
+      out.style.display = "block";
+      out.textContent = d.ord_done.replace("{item}", cur.title).replace("{price}", cur.price).replace("{tx}", tx);
+    }
+
+    function applyLang(c) {
+      lang = c; localStorage.setItem("agp_lang", c);
+      document.documentElement.lang = c;
+      document.documentElement.dir = c === "ar" ? "rtl" : "ltr";
+      const d = DICT[c];
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.getAttribute("data-i18n");
+        if (d[k]) el.textContent = d[k];
+      });
+      document.getElementById("buyerContact").placeholder = d.ph_contact;
+      document.getElementById("buyerTx").placeholder = d.ph_tx;
+      renderLangs(); applyTheme(theme); renderStore();
+    }
+
+    document.getElementById("themeBtn").addEventListener("click", () => applyTheme(theme === "dark-gold" ? "white-gold" : "dark-gold"));
+    applyLang(lang);
+  </script>
+</body>
+</html>
