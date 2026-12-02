@@ -3,665 +3,240 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI GONG PAY | Login & Register</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+JP:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;700&family=Noto+Sans+Thai:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <title>AI GONG PAY | Register & Login</title>
   <style>
     :root {
-      --bg-main: #09090b;
-      --bg-card: #121216;
-      --bg-elevated: #1a1a20;
-      --text-main: #f8f5ec;
-      --text-muted: #b8b09c;
-      --gold-primary: #d4af37;
-      --gold-light: #f3d982;
-      --gold-dark: #9e7c1c;
-      --border-gold: rgba(212, 175, 55, 0.35);
-      --shadow-gold: 0 10px 30px rgba(212, 175, 55, 0.12);
-      --btn-text: #09090b;
+      --bg: #0b0b0d;
+      --card: #141418;
+      --text: #f5f5f7;
+      --muted: #a1a1aa;
+      --gold: #d4af37;
+      --gold-hover: #e6c352;
+      --border: rgba(212, 175, 55, 0.28);
+      --input-bg: #1c1c22;
     }
-
-    html[data-theme="white-gold"] {
-      --bg-main: #fcfaf4;
-      --bg-card: #ffffff;
-      --bg-elevated: #f6f0df;
-      --text-main: #1b1811;
-      --text-muted: #5c5340;
-      --gold-primary: #b88917;
-      --gold-light: #d4af37;
-      --gold-dark: #85610a;
-      --border-gold: rgba(184, 137, 23, 0.35);
-      --shadow-gold: 0 10px 28px rgba(184, 137, 23, 0.14);
-      --btn-text: #ffffff;
+    [data-theme="white-gold"] {
+      --bg: #faf8f2;
+      --card: #ffffff;
+      --text: #18181b;
+      --muted: #52525b;
+      --gold: #b8860b;
+      --gold-hover: #9a7008;
+      --border: rgba(184, 134, 11, 0.35);
+      --input-bg: #f4f1e8;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+    header {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      padding: 14px 20px; border-bottom: 1px solid var(--border); background: var(--card);
     }
-
-    body {
-      font-family: 'Plus Jakarta Sans', 'Noto Sans Thai', 'Noto Sans SC', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans Devanagari', 'Noto Sans Arabic', sans-serif;
-      background: var(--bg-main);
-      color: var(--text-main);
-      line-height: 1.6;
-      transition: background 0.25s ease, color 0.25s ease;
+    .brand { font-weight: 800; font-size: 1.15rem; color: var(--gold); text-decoration: none; letter-spacing: 0.5px; }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .lang-btn, .theme-btn, .home-btn {
+      background: transparent; border: 1px solid var(--border); color: var(--text);
+      padding: 5px 10px; border-radius: 8px; cursor: pointer; font-size: 0.8rem; text-decoration: none;
     }
-
-    a {
-      text-decoration: none;
-      color: inherit;
+    .lang-btn.active { background: var(--gold); color: #000; font-weight: 700; }
+    main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
+    .auth-box {
+      width: 100%; max-width: 430px; background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 28px 24px; box-shadow: 0 12px 32px rgba(0,0,0,0.35);
     }
-
-    .container {
-      width: 100%;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 18px;
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: var(--bg-card);
-      border-bottom: 1px solid var(--border-gold);
-    }
-
-    .topbar-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 0;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 1.2rem;
-      color: var(--gold-primary);
-    }
-
-    .brand-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--gold-primary), var(--gold-light));
-      color: var(--btn-text);
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-    }
-
-    .controls-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .theme-btn {
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border-gold);
-      background: var(--bg-elevated);
-      color: var(--gold-primary);
-      font-weight: 700;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-
-    .lang-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding: 8px 0 12px;
-      border-top: 1px solid var(--border-gold);
-    }
-
-    .lang-btn {
-      padding: 5px 11px;
-      border-radius: 8px;
-      border: 1px solid var(--border-gold);
-      background: transparent;
-      color: var(--text-main);
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .lang-btn.active,
-    .lang-btn:hover {
-      background: linear-gradient(135deg, var(--gold-primary), var(--gold-light));
-      color: var(--btn-text);
-      border-color: var(--gold-primary);
-    }
-
-    .nav-ribbon {
-      background: var(--bg-elevated);
-      border-bottom: 1px solid var(--border-gold);
-      padding: 12px 0;
-    }
-
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .nav-item {
-      padding: 8px 14px;
-      border-radius: 10px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-gold);
-      font-size: 0.88rem;
-      font-weight: 600;
-    }
-
-    .nav-item:hover {
-      background: linear-gradient(135deg, var(--gold-primary), var(--gold-light));
-      color: var(--btn-text);
-    }
-
-    .auth-wrap {
-      max-width: 540px;
-      margin: 36px auto;
-      background: var(--bg-card);
-      border: 1px solid var(--border-gold);
-      border-radius: 20px;
-      padding: 26px;
-      box-shadow: var(--shadow-gold);
-    }
-
-    .tab-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 22px;
-    }
-
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 22px; background: var(--input-bg); padding: 4px; border-radius: 10px; }
     .tab-btn {
-      padding: 11px;
-      border-radius: 12px;
-      border: 1px solid var(--border-gold);
-      background: var(--bg-elevated);
-      color: var(--text-main);
-      font-weight: 700;
-      cursor: pointer;
+      padding: 10px; border: none; border-radius: 8px; background: transparent; color: var(--muted);
+      font-weight: 600; cursor: pointer; font-size: 0.95rem;
     }
-
-    .tab-btn.active {
-      background: linear-gradient(135deg, var(--gold-primary), var(--gold-light));
-      color: var(--btn-text);
+    .tab-btn.active { background: var(--gold); color: #000; }
+    h1 { font-size: 1.4rem; margin-bottom: 6px; color: var(--gold); }
+    p.sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 20px; }
+    .field { margin-bottom: 14px; }
+    label { display: block; font-size: 0.85rem; margin-bottom: 6px; color: var(--text); }
+    input {
+      width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--input-bg); color: var(--text); font-size: 0.95rem; outline: none;
     }
-
-    .form-group {
-      margin-bottom: 14px;
+    input:focus { border-color: var(--gold); }
+    .submit-btn {
+      width: 100%; padding: 13px; border: none; border-radius: 10px; background: var(--gold);
+      color: #000; font-weight: 700; font-size: 1rem; cursor: pointer; margin-top: 8px;
     }
-
-    label {
-      display: block;
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--gold-primary);
-      margin-bottom: 6px;
-    }
-
-    input, select {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border-gold);
-      background: var(--bg-elevated);
-      color: var(--text-main);
-      font-size: 0.94rem;
-      font-family: inherit;
-    }
-
-    .btn-submit {
-      width: 100%;
-      padding: 13px;
-      border-radius: 12px;
-      border: none;
-      background: linear-gradient(135deg, var(--gold-primary), var(--gold-light));
-      color: var(--btn-text);
-      font-weight: 800;
-      font-size: 1rem;
-      cursor: pointer;
-      margin-top: 6px;
-      box-shadow: var(--shadow-gold);
-    }
-
-    .notice-box {
-      margin-top: 16px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-gold);
-      font-size: 0.86rem;
-      color: var(--text-muted);
-    }
-
-    .status-msg {
-      margin-top: 14px;
-      padding: 12px;
-      border-radius: 10px;
-      border: 1px solid var(--gold-primary);
-      background: var(--bg-elevated);
-      color: var(--gold-primary);
-      font-weight: 700;
-      font-size: 0.9rem;
-      display: none;
-    }
-
-    footer {
-      margin-top: 40px;
-      padding: 22px 0;
-      border-top: 1px solid var(--border-gold);
-      background: var(--bg-card);
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.86rem;
-    }
+    .submit-btn:hover { background: var(--gold-hover); }
+    .msg { margin-top: 12px; font-size: 0.88rem; text-align: center; min-height: 20px; color: #ef4444; }
+    .msg.ok { color: #22c55e; }
   </style>
 </head>
 <body>
-
-  <header class="topbar">
-    <div class="container">
-      <div class="topbar-inner">
-        <a href="index.html" class="brand">
-          <span class="brand-badge">AG</span>
-          <span>AI GONG PAY</span>
-        </a>
-        <div class="controls-group">
-          <button id="themeToggle" class="theme-btn" type="button"></button>
-          <a href="index.html" class="theme-btn" data-i18n="nav_home"></a>
-        </div>
-      </div>
-      <div class="lang-bar" id="langBar"></div>
+  <header>
+    <a href="index.html" class="brand">AI GONG PAY</a>
+    <div class="nav-actions">
+      <a href="index.html" class="home-btn" data-i18n="home">หน้าแรก</a>
+      <div id="langBar" style="display:flex;gap:4px;flex-wrap:wrap;"></div>
+      <button id="themeToggle" class="theme-btn" type="button">Theme</button>
     </div>
   </header>
 
-  <nav class="nav-ribbon">
-    <div class="container">
-      <div class="nav-links">
-        <a href="index.html" class="nav-item" data-i18n="nav_home"></a>
-        <a href="live-meeting.html" class="nav-item" data-i18n="nav_live"></a>
-        <a href="ai-studio.html" class="nav-item" data-i18n="nav_ai"></a>
-        <a href="digital-store.html" class="nav-item" data-i18n="nav_store"></a>
-        <a href="pricing.html" class="nav-item" data-i18n="nav_pricing"></a>
-        <a href="dashboard.html" class="nav-item" data-i18n="nav_dashboard"></a>
-        <a href="payment.html" class="nav-item" data-i18n="nav_payment"></a>
-        <a href="affiliate.html" class="nav-item" data-i18n="nav_affiliate"></a>
-        <a href="help.html" class="nav-item" data-i18n="nav_help"></a>
-        <a href="admin.html" class="nav-item" data-i18n="nav_admin"></a>
-      </div>
-    </div>
-  </nav>
-
-  <main class="container">
-    <div class="auth-wrap">
-      <div class="tab-row">
-        <button type="button" id="tabRegister" class="tab-btn active" onclick="switchTab('register')" data-i18n="tab_register"></button>
-        <button type="button" id="tabLogin" class="tab-btn" onclick="switchTab('login')" data-i18n="tab_login"></button>
+  <main>
+    <div class="auth-box">
+      <div class="tabs">
+        <button type="button" class="tab-btn active" id="tabRegister" data-i18n="tabReg">สมัครสมาชิก</button>
+        <button type="button" class="tab-btn" id="tabLogin" data-i18n="tabLog">เข้าสู่ระบบ</button>
       </div>
 
-      <!-- Register Form -->
-      <form id="registerForm" onsubmit="handleAuthSubmit(event, 'register')">
-        <div class="form-group">
-          <label data-i18n="lbl_name"></label>
-          <input type="text" id="regName" required />
+      <h1 id="formTitle" data-i18n="regTitle">สร้างบัญชี AI GONG PAY</h1>
+      <p class="sub" id="formSub" data-i18n="regSub">รับสิทธิ์ทดลองใช้ Starter ฟรี 30 วันสำหรับ 100 ท่านแรก</p>
+
+      <form id="authForm">
+        <div class="field" id="nameGroup">
+          <label for="fullName" data-i18n="nameLabel">ชื่อ - นามสกุล / ชื่อผู้ใช้</label>
+          <input type="text" id="fullName" placeholder="กรอกชื่อของคุณ" />
         </div>
-        <div class="form-group">
-          <label data-i18n="lbl_email"></label>
-          <input type="email" id="regEmail" required />
+        <div class="field">
+          <label for="email" data-i18n="emailLabel">อีเมล</label>
+          <input type="email" id="email" required placeholder="name@example.com" />
         </div>
-        <div class="form-group">
-          <label data-i18n="lbl_pass"></label>
-          <input type="password" id="regPass" required />
+        <div class="field">
+          <label for="password" data-i18n="passLabel">รหัสผ่าน</label>
+          <input type="password" id="password" required minlength="4" placeholder="อย่างน้อย 4 ตัวอักษร" />
         </div>
-        <div class="form-group">
-          <label data-i18n="lbl_ref"></label>
-          <input type="text" id="regRef" />
+        <div class="field" id="refGroup">
+          <label for="refCode" data-i18n="refLabel">รหัสผู้แนะนำ (ไม่บังคับ)</label>
+          <input type="text" id="refCode" placeholder="AGP-XXXX" />
         </div>
-        <button type="submit" class="btn-submit" data-i18n="btn_register"></button>
+        <button type="submit" class="submit-btn" id="submitBtn" data-i18n="regBtn">ยืนยันการสมัครสมาชิก</button>
+        <div class="msg" id="statusMsg"></div>
       </form>
-
-      <!-- Login Form -->
-      <form id="loginForm" style="display: none;" onsubmit="handleAuthSubmit(event, 'login')">
-        <div class="form-group">
-          <label data-i18n="lbl_email"></label>
-          <input type="email" id="loginEmail" required />
-        </div>
-        <div class="form-group">
-          <label data-i18n="lbl_pass"></label>
-          <input type="password" id="loginPass" required />
-        </div>
-        <button type="submit" class="btn-submit" data-i18n="btn_login"></button>
-      </form>
-
-      <div id="statusBox" class="status-msg"></div>
-
-      <div class="notice-box" data-i18n="auth_note"></div>
     </div>
   </main>
 
-  <footer>
-    <div class="container">
-      <p data-i18n="footer_note"></p>
-    </div>
-  </footer>
-
   <script>
-    const LANG_CODES = ["th", "en", "zh", "ja", "ko", "vi", "hi", "ar"];
-
     const I18N = {
-      th: {
-        langNames: { th: "ไทย", en: "อังกฤษ", zh: "จีน", ja: "ญี่ปุ่น", ko: "เกาหลี", vi: "เวียดนาม", hi: "ฮินดี", ar: "อาหรับ" },
-        themeDark: "โทนดำ-ทอง",
-        themeWhite: "โทนขาว-ทอง",
-        nav_home: "หน้าโฮม",
-        nav_live: "ไลฟ์สดและห้องประชุม",
-        nav_ai: "สตูดิโอ AI และแปลภาษา",
-        nav_store: "ร้านค้า eSIM และสตรีมมิ่ง",
-        nav_pricing: "แพ็กเกจและรายได้",
-        nav_dashboard: "การ์ดสมาชิก",
-        nav_payment: "ชำระเงิน USDT",
-        nav_affiliate: "แนะนำเพื่อน",
-        nav_help: "คู่มือและกติกา",
-        nav_admin: "แอดมิน",
-        tab_register: "สมัครสมาชิกใหม่",
-        tab_login: "เข้าสู่ระบบ",
-        lbl_name: "ชื่อผู้ใช้งาน / ชื่อในระบบ",
-        lbl_email: "อีเมล",
-        lbl_pass: "รหัสผ่าน",
-        lbl_ref: "รหัสผู้แนะนำ (ถ้ามี)",
-        btn_register: "ยืนยันสมัครสมาชิก",
-        btn_login: "เข้าสู่ระบบ",
-        auth_note: "สมัครบัญชีฟรีได้ทันที (100 คนแรกมีสิทธิ์ทดลอง Starter 30 วัน) สายฟรีไม่รับค่าคอมมิชชันจนกว่าจะอัปเกรดแพ็กเกจ",
-        msg_ok: "บันทึกข้อมูลบัญชีเรียบร้อยแล้ว กำลังพาไปหน้าการ์ดสมาชิก...",
-        footer_note: "AI GONG PAY (aigongpay.store) • ระบบสมาชิก 8 ภาษา"
-      },
-      en: {
-        langNames: { th: "Thai", en: "English", zh: "Chinese", ja: "Japanese", ko: "Korean", vi: "Vietnamese", hi: "Hindi", ar: "Arabic" },
-        themeDark: "Black & Gold",
-        themeWhite: "White & Gold",
-        nav_home: "Home",
-        nav_live: "Live & Meeting",
-        nav_ai: "AI & Translator",
-        nav_store: "eSIM & Streaming",
-        nav_pricing: "Plans & Rewards",
-        nav_dashboard: "Member Card",
-        nav_payment: "USDT Payment",
-        nav_affiliate: "Affiliate",
-        nav_help: "Guide & Rules",
-        nav_admin: "Admin",
-        tab_register: "Create Account",
-        tab_login: "Sign In",
-        lbl_name: "Full Name / Display Name",
-        lbl_email: "Email Address",
-        lbl_pass: "Password",
-        lbl_ref: "Referral Code (Optional)",
-        btn_register: "Register Account",
-        btn_login: "Sign In",
-        auth_note: "Register for free (first 100 members get 30-day Starter trial). Free tier has 0% referral commission until upgraded.",
-        msg_ok: "Account saved! Redirecting to Member Card...",
-        footer_note: "AI GONG PAY (aigongpay.store) • 8-Language Membership"
-      },
-      zh: {
-        langNames: { th: "泰语", en: "英语", zh: "中文", ja: "日语", ko: "韩语", vi: "越南语", hi: "印地语", ar: "阿拉伯语" },
-        themeDark: "黑金主题",
-        themeWhite: "白金主题",
-        nav_home: "首页",
-        nav_live: "直播与会议",
-        nav_ai: "AI与翻译",
-        nav_store: "eSIM与流媒体",
-        nav_pricing: "套餐与收益",
-        nav_dashboard: "会员卡",
-        nav_payment: "USDT支付",
-        nav_affiliate: "推广联盟",
-        nav_help: "规则指南",
-        nav_admin: "管理员",
-        tab_register: "注册新账号",
-        tab_login: "账号登录",
-        lbl_name: "用户姓名 / 昵称",
-        lbl_email: "电子邮箱",
-        lbl_pass: "登录密码",
-        lbl_ref: "邀请码（选填）",
-        btn_register: "立即注册",
-        btn_login: "立即登录",
-        auth_note: "免费注册账号（前100名享30天Starter体验）。免费版无推荐佣金（0%），升级付费套餐后开启佣金。",
-        msg_ok: "账号信息已保存，正在前往会员卡中心...",
-        footer_note: "AI GONG PAY (aigongpay.store) • 8语言会员系统"
-      },
-      ja: {
-        langNames: { th: "タイ語", en: "英語", zh: "中国語", ja: "日本語", ko: "韓国語", vi: "ベトナム語", hi: "ヒンディー語", ar: "アラビア語" },
-        themeDark: "ブラック＆ゴールド",
-        themeWhite: "ホワイト＆ゴールド",
-        nav_home: "ホーム",
-        nav_live: "ライブ・会議室",
-        nav_ai: "AI・8言語翻訳",
-        nav_store: "eSIM・動画ストア",
-        nav_pricing: "プラン・報酬",
-        nav_dashboard: "会員カード",
-        nav_payment: "USDT決済",
-        nav_affiliate: "紹介プログラム",
-        nav_help: "ガイド・規約",
-        nav_admin: "管理者",
-        tab_register: "新規会員登録",
-        tab_login: "ログイン",
-        lbl_name: "お名前 / 表示名",
-        lbl_email: "メールアドレス",
-        lbl_pass: "パスワード",
-        lbl_ref: "紹介コード（任意）",
-        btn_register: "登録を完了する",
-        btn_login: "ログインする",
-        auth_note: "無料で登録可能です（先着100名はStarter 30日体験枠）。無料プランは紹介報酬0%で、有料プランへアップグレードすると対象になります。",
-        msg_ok: "アカウント情報を保存しました。会員カード画面へ移動します...",
-        footer_note: "AI GONG PAY (aigongpay.store) • 8言語メンバーシップ"
-      },
-      ko: {
-        langNames: { th: "태국어", en: "영어", zh: "중국어", ja: "일본어", ko: "한국어", vi: "베트남어", hi: "힌디어", ar: "아랍어" },
-        themeDark: "블랙 & 골드",
-        themeWhite: "화이트 & 골드",
-        nav_home: "홈",
-        nav_live: "라이브 및 회의",
-        nav_ai: "AI 및 번역",
-        nav_store: "eSIM 및 스트리밍",
-        nav_pricing: "요금제 및 수익",
-        nav_dashboard: "멤버십 카드",
-        nav_payment: "USDT 결제",
-        nav_affiliate: "추천 프로그램",
-        nav_help: "가이드 및 규정",
-        nav_admin: "관리자",
-        tab_register: "회원가입",
-        tab_login: "로그인",
-        lbl_name: "이름 / 닉네임",
-        lbl_email: "이메일 주소",
-        lbl_pass: "비밀번호",
-        lbl_ref: "추천인 코드 (선택)",
-        btn_register: "회원가입 완료",
-        btn_login: "로그인",
-        auth_note: "무료로 계정을 생성할 수 있습니다(선착순 100명 Starter 30일 체험). 무료 등급은 추천 커미션이 0%이며 유료 업그레이드 시 적용됩니다.",
-        msg_ok: "계정 정보가 저장되었습니다. 멤버십 카드로 이동합니다...",
-        footer_note: "AI GONG PAY (aigongpay.store) • 8개국어 멤버십"
-      },
-      vi: {
-        langNames: { th: "Tiếng Thái", en: "Tiếng Anh", zh: "Tiếng Trung", ja: "Tiếng Nhật", ko: "Tiếng Hàn", vi: "Tiếng Việt", hi: "Tiếng Hindi", ar: "Tiếng Ả Rập" },
-        themeDark: "Đen & Vàng Kim",
-        themeWhite: "Trắng & Vàng Kim",
-        nav_home: "Trang chủ",
-        nav_live: "Livestream & Phòng họp",
-        nav_ai: "AI & Dịch thuật",
-        nav_store: "Cửa hàng eSIM & Phim",
-        nav_pricing: "Gói & Thu nhập",
-        nav_dashboard: "Thẻ thành viên",
-        nav_payment: "Thanh toán USDT",
-        nav_affiliate: "Giới thiệu bạn bè",
-        nav_help: "Hướng dẫn & Quy định",
-        nav_admin: "Quản trị viên",
-        tab_register: "Đăng ký tài khoản",
-        tab_login: "Đăng nhập",
-        lbl_name: "Họ tên / Tên hiển thị",
-        lbl_email: "Địa chỉ Email",
-        lbl_pass: "Mật khẩu",
-        lbl_ref: "Mã giới thiệu (nếu có)",
-        btn_register: "Hoàn tất đăng ký",
-        btn_login: "Đăng nhập",
-        auth_note: "Đăng ký miễn phí ngay (100 người đầu nhận dùng thử Starter 30 ngày). Gói miễn phí không có hoa hồng giới thiệu (0%) cho đến khi nâng cấp.",
-        msg_ok: "Đã lưu tài khoản! Đang chuyển tới Thẻ thành viên...",
-        footer_note: "AI GONG PAY (aigongpay.store) • Hệ thống thành viên 8 ngôn ngữ"
-      },
-      hi: {
-        langNames: { th: "थाई", en: "अंग्रेज़ी", zh: "चीनी", ja: "जापानी", ko: "कोरियाई", vi: "वियतनामी", hi: "हिन्दी", ar: "अरबी" },
-        themeDark: "काला और सुनहरा",
-        themeWhite: "सफ़ेद और सुनहरा",
-        nav_home: "होम",
-        nav_live: "लाइव और मीटिंग",
-        nav_ai: "AI और अनुवाद",
-        nav_store: "eSIM और स्ट्रीमिंग",
-        nav_pricing: "प्लान और कमाई",
-        nav_dashboard: "सदस्य कार्ड",
-        nav_payment: "USDT भुगतान",
-        nav_affiliate: "रेफरल नेटवर्क",
-        nav_help: "नियम और सहायता",
-        nav_admin: "एडमिन",
-        tab_register: "नया खाता बनाएं",
-        tab_login: "लॉगिन करें",
-        lbl_name: "पूरा नाम / डिस्प्ले नाम",
-        lbl_email: "ईमेल पता",
-        lbl_pass: "पासवर्ड",
-        lbl_ref: "रेफरल कोड (वैकल्पिक)",
-        btn_register: "रजिस्टर करें",
-        btn_login: "लॉगिन",
-        auth_note: "मुफ़्त रजिस्टर करें (पहले 100 सदस्यों को 30-दिन Starter ट्रायल)। फ़्री प्लान में रेफरल कमीशन 0% है, अपग्रेड करने पर लागू होता है।",
-        msg_ok: "खाता सहेजा गया! सदस्य कार्ड पर जा रहे हैं...",
-        footer_note: "AI GONG PAY (aigongpay.store) • 8-भाषा सदस्यता"
-      },
-      ar: {
-        langNames: { th: "التايلاندية", en: "الإنجليزية", zh: "الصينية", ja: "اليابانية", ko: "الكورية", vi: "الفيتنامية", hi: "الهندية", ar: "العربية" },
-        themeDark: "أسود وذهبي",
-        themeWhite: "أبيض وذهبي",
-        nav_home: "الرئيسية",
-        nav_live: "البث المباشر والاجتماعات",
-        nav_ai: "الذكاء الاصطناعي والترجمة",
-        nav_store: "متجر eSIM والبث",
-        nav_pricing: "الباقات والأرباح",
-        nav_dashboard: "بطاقة العضوية",
-        nav_payment: "الدفع عبر USDT",
-        nav_affiliate: "نظام الإحالة",
-        nav_help: "الدليل والقوانين",
-        nav_admin: "الإدارة",
-        tab_register: "إنشاء حساب جديد",
-        tab_login: "تسجيل الدخول",
-        lbl_name: "الاسم الكامل / اسم العرض",
-        lbl_email: "البريد الإلكتروني",
-        lbl_pass: "كلمة المرور",
-        lbl_ref: "رمز الإحالة (اختياري)",
-        btn_register: "تأكيد التسجيل",
-        btn_login: "دخول",
-        auth_note: "سجّل مجاناً الآن (أول 100 مشترك يحصلون على تجربة Starter لـ 30 يوماً). الباقة المجانية بدون عمولة إحالة (0%) حتى الترقية.",
-        msg_ok: "تم حفظ الحساب! جاري الانتقال إلى بطاقة العضوية...",
-        footer_note: "AI GONG PAY (aigongpay.store) • عضوية بـ 8 لغات"
-      }
+      th: { name: "ไทย", home: "หน้าแรก", tabReg: "สมัครสมาชิก", tabLog: "เข้าสู่ระบบ", regTitle: "สร้างบัญชี AI GONG PAY", regSub: "รับสิทธิ์ทดลองใช้ Starter ฟรี 30 วันสำหรับ 100 ท่านแรก", logTitle: "เข้าสู่ระบบ AI GONG PAY", logSub: "เข้าใช้งาน Live Meeting, AI 8 ภาษา และร้านค้าดิจิทัล", nameLabel: "ชื่อ - นามสกุล / ชื่อผู้ใช้", emailLabel: "อีเมล", passLabel: "รหัสผ่าน", refLabel: "รหัสผู้แนะนำ (ไม่บังคับ)", regBtn: "ยืนยันการสมัครสมาชิก", logBtn: "เข้าสู่ระบบ", okReg: "สมัครสมาชิกสำเร็จ! กำลังเข้าสู่หน้าหลัก...", okLog: "เข้าสู่ระบบสำเร็จ! กำลังเปลี่ยนหน้า...", errFill: "กรุณากรอกชื่อ อีเมล และรหัสผ่านให้ครบถ้วน", errAuth: "อีเมลหรือรหัสผ่านไม่ถูกต้อง กรุณาสมัครสมาชิกก่อน" },
+      en: { name: "EN", home: "Home", tabReg: "Register", tabLog: "Login", regTitle: "Create AI GONG PAY Account", regSub: "Get a 30-day free Starter trial for the first 100 users", logTitle: "Sign In to AI GONG PAY", logSub: "Access Live Meetings, 8-Language AI & Digital Store", nameLabel: "Full Name / Username", emailLabel: "Email", passLabel: "Password", refLabel: "Referral Code (Optional)", regBtn: "Create Account", logBtn: "Sign In", okReg: "Registration successful! Redirecting...", okLog: "Login successful! Redirecting...", errFill: "Please complete all required fields.", errAuth: "Invalid credentials. Please register first." },
+      zh: { name: "中文", home: "首页", tabReg: "注册", tabLog: "登录", regTitle: "创建 AI GONG PAY 账户", regSub: "前100名用户免费享受30天 Starter 试用", logTitle: "登录 AI GONG PAY", logSub: "访问直播会议、8语言AI和数字商店", nameLabel: "姓名 / 用户名", emailLabel: "电子邮箱", passLabel: "密码", refLabel: "推荐码（选填）", regBtn: "确认注册", logBtn: "立即登录", okReg: "注册成功！正在跳转...", okLog: "登录成功！正在跳转...", errFill: "请填写所有必填项", errAuth: "邮箱或密码错误，请先注册" },
+      ja: { name: "日本語", home: "ホーム", tabReg: "新規登録", tabLog: "ログイン", regTitle: "AI GONG PAY アカウント作成", regSub: "先着100名様にStarterプラン30日間無料トライアル", logTitle: "AI GONG PAY ログイン", logSub: "ライブ会議・8言語AI・デジタルストアへアクセス", nameLabel: "お名前 / ユーザー名", emailLabel: "メールアドレス", passLabel: "パスワード", refLabel: "紹介コード（任意）", regBtn: "登録する", logBtn: "ログイン", okReg: "登録完了！移動しています...", okLog: "ログイン成功！移動しています...", errFill: "必須項目をすべて入力してください", errAuth: "認証情報が正しくありません" },
+      ko: { name: "한국어", home: "홈", tabReg: "회원가입", tabLog: "로그인", regTitle: "AI GONG PAY 계정 만들기", regSub: "선착순 100명 Starter 30일 무료 체험 제공", logTitle: "AI GONG PAY 로그인", logSub: "라이브 미팅, 8개국어 AI 및 디지털 스토어 이용", nameLabel: "이름 / 사용자명", emailLabel: "이메일", passLabel: "비밀번호", refLabel: "추천인 코드 (선택)", regBtn: "회원가입 완료", logBtn: "로그인", okReg: "가입 완료! 이동 중...", okLog: "로그인 성공! 이동 중...", errFill: "필수 항목을 모두 입력하세요", errAuth: "이메일 또는 비밀번호가 올바르지 않습니다" },
+      vi: { name: "Tiếng Việt", home: "Trang chủ", tabReg: "Đăng ký", tabLog: "Đăng nhập", regTitle: "Tạo tài khoản AI GONG PAY", regSub: "Dùng thử Starter miễn phí 30 ngày cho 100 người đầu tiên", logTitle: "Đăng nhập AI GONG PAY", logSub: "Truy cập Họp trực tuyến, AI 8 ngôn ngữ & Cửa hàng số", nameLabel: "Họ và tên", emailLabel: "Email", passLabel: "Mật khẩu", refLabel: "Mã giới thiệu (Tùy chọn)", regBtn: "Xác nhận đăng ký", logBtn: "Đăng nhập", okReg: "Đăng ký thành công! Đang chuyển hướng...", okLog: "Đăng nhập thành công! Đang chuyển hướng...", errFill: "Vui lòng điền đầy đủ thông tin", errAuth: "Email hoặc mật khẩu không đúng" },
+      hi: { name: "हिन्दी", home: "होम", tabReg: "रजिस्टर", tabLog: "लॉगिन", regTitle: "AI GONG PAY खाता बनाएं", regSub: "पहले 100 उपयोगकर्ताओं के लिए 30-दिन का निःशुल्क Starter ट्रायल", logTitle: "AI GONG PAY में लॉगिन करें", logSub: "लाइव मीटिंग, 8-भाषा AI और डिजिटल स्टोर एक्सेस करें", nameLabel: "पूरा नाम", emailLabel: "ईमेल", passLabel: "पासवर्ड", refLabel: "रेफरल कोड (वैकल्पिक)", regBtn: "रजिस्टर करें", logBtn: "लॉगिन करें", okReg: "पंजीकरण सफल! रीडायरेक्ट हो रहा है...", okLog: "लॉगिन सफल! रीडायरेक्ट हो रहा है...", errFill: "कृपया सभी आवश्यक फ़ील्ड भरें", errAuth: "गलत ईमेल या पासवर्ड" },
+      ar: { name: "العربية", home: "الرئيسية", tabReg: "تسجيل جديد", tabLog: "تسجيل الدخول", regTitle: "إنشاء حساب AI GONG PAY", regSub: "تجربة مجانية لمدة 30 يوماً لباقة Starter لأول 100 مستخدم", logTitle: "تسجيل الدخول إلى AI GONG PAY", logSub: "الوصول إلى الاجتماعات المباشرة والذكاء الاصطناعي بـ 8 لغات", nameLabel: "الاسم الكامل", emailLabel: "البريد الإلكتروني", passLabel: "كلمة المرور", refLabel: "رمز الإحالة (اختياري)", regBtn: "تأكيد التسجيل", logBtn: "دخول", okReg: "تم التسجيل بنجاح! جاري التحويل...", okLog: "تم تسجيل الدخول! جاري التحويل...", errFill: "يرجى ملء جميع الحقول المطلوبة", errAuth: "بيانات الدخول غير صحيحة" }
     };
 
     let currentLang = localStorage.getItem("agp_lang") || "th";
-    if (!I18N[currentLang]) currentLang = "th";
     let currentTheme = localStorage.getItem("agp_theme") || "dark-gold";
+    let mode = "register";
 
-    function applyTheme(theme) {
-      currentTheme = theme;
-      localStorage.setItem("agp_theme", theme);
-      document.documentElement.setAttribute("data-theme", theme);
-      const dict = I18N[currentLang];
-      document.getElementById("themeToggle").textContent = theme === "dark-gold" ? dict.themeWhite : dict.themeDark;
+    function applyTheme(t) {
+      currentTheme = t;
+      localStorage.setItem("agp_theme", t);
+      document.documentElement.setAttribute("data-theme", t);
+      document.getElementById("themeToggle").textContent = t === "dark-gold" ? "White & Gold" : "Black & Gold";
     }
 
-    function renderLangButtons() {
-      const bar = document.getElementById("langBar");
-      const dict = I18N[currentLang];
-      bar.innerHTML = "";
-      LANG_CODES.forEach(code => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "lang-btn" + (code === currentLang ? " active" : "");
-        btn.textContent = dict.langNames[code];
-        btn.onclick = () => applyLanguage(code);
-        bar.appendChild(btn);
-      });
-    }
-
-    function applyLanguage(lang) {
+    function applyLang(lang) {
+      if (!I18N[lang]) lang = "th";
       currentLang = lang;
       localStorage.setItem("agp_lang", lang);
       document.documentElement.lang = lang;
       document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-      const dict = I18N[lang];
+      const d = I18N[lang];
       document.querySelectorAll("[data-i18n]").forEach(el => {
-        const key = el.getAttribute("data-i18n");
-        if (dict[key]) el.textContent = dict[key];
+        const k = el.getAttribute("data-i18n");
+        if (d[k]) el.textContent = d[k];
       });
-      renderLangButtons();
-      applyTheme(currentTheme);
+      updateModeText();
+      renderLangBar();
     }
 
-    function switchTab(mode) {
+    function renderLangBar() {
+      const bar = document.getElementById("langBar");
+      bar.innerHTML = "";
+      Object.keys(I18N).forEach(code => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "lang-btn" + (code === currentLang ? " active" : "");
+        b.textContent = I18N[code].name;
+        b.onclick = () => applyLang(code);
+        bar.appendChild(b);
+      });
+    }
+
+    function updateModeText() {
+      const d = I18N[currentLang];
       const isReg = mode === "register";
       document.getElementById("tabRegister").classList.toggle("active", isReg);
       document.getElementById("tabLogin").classList.toggle("active", !isReg);
-      document.getElementById("registerForm").style.display = isReg ? "block" : "none";
-      document.getElementById("loginForm").style.display = isReg ? "none" : "block";
-      document.getElementById("statusBox").style.display = "none";
+      document.getElementById("nameGroup").style.display = isReg ? "block" : "none";
+      document.getElementById("refGroup").style.display = isReg ? "block" : "none";
+      document.getElementById("formTitle").textContent = isReg ? d.regTitle : d.logTitle;
+      document.getElementById("formSub").textContent = isReg ? d.regSub : d.logSub;
+      document.getElementById("submitBtn").textContent = isReg ? d.regBtn : d.logBtn;
+      document.getElementById("statusMsg").textContent = "";
     }
 
-    function handleAuthSubmit(e, mode) {
+    document.getElementById("tabRegister").onclick = () => { mode = "register"; updateModeText(); };
+    document.getElementById("tabLogin").onclick = () => { mode = "login"; updateModeText(); };
+    document.getElementById("themeToggle").onclick = () => applyTheme(currentTheme === "dark-gold" ? "white-gold" : "dark-gold");
+
+    document.getElementById("authForm").onsubmit = function(e) {
       e.preventDefault();
-      const dict = I18N[currentLang];
-      const existing = JSON.parse(localStorage.getItem("agp_user") || "{}");
+      const d = I18N[currentLang];
+      const msg = document.getElementById("statusMsg");
+      const name = document.getElementById("fullName").value.trim();
+      const email = document.getElementById("email").value.trim().toLowerCase();
+      const pass = document.getElementById("password").value;
+      const ref = document.getElementById("refCode").value.trim();
+
+      let users = JSON.parse(localStorage.getItem("agp_users") || "[]");
 
       if (mode === "register") {
-        const userData = {
-          name: document.getElementById("regName").value.trim(),
-          email: document.getElementById("regEmail").value.trim(),
-          refBy: document.getElementById("regRef").value.trim() || "-",
-          plan: existing.plan || "free",
-          billingCycle: existing.billingCycle || "monthly",
-          renewalActive: existing.renewalActive !== undefined ? existing.renewalActive : true
+        if (!name || !email || !pass) {
+          msg.className = "msg";
+          msg.textContent = d.errFill;
+          return;
+        }
+        const isAdmin = email === "aigongsociety@gmail.com";
+        const newUser = {
+          id: "AGP-" + Math.floor(100000 + Math.random() * 900000),
+          name: name,
+          email: email,
+          password: pass,
+          tier: isAdmin ? "VIP Elite" : (users.length < 100 ? "Starter (30-Day Free Trial)" : "Free"),
+          role: isAdmin ? "admin" : "member",
+          refBy: ref || "-",
+          createdAt: new Date().toISOString()
         };
-        localStorage.setItem("agp_user", JSON.stringify(userData));
+        users = users.filter(u => u.email !== email);
+        users.push(newUser);
+        localStorage.setItem("agp_users", JSON.stringify(users));
+        localStorage.setItem("agp_current_user", JSON.stringify(newUser));
+        msg.className = "msg ok";
+        msg.textContent = d.okReg;
+        setTimeout(() => { window.location.href = isAdmin ? "admin.html" : "dashboard.html"; }, 600);
       } else {
-        const emailVal = document.getElementById("loginEmail").value.trim();
-        const userData = {
-          name: existing.name || emailVal.split("@")[0] || "Member",
-          email: emailVal,
-          refBy: existing.refBy || "-",
-          plan: existing.plan || "free",
-          billingCycle: existing.billingCycle || "monthly",
-          renewalActive: existing.renewalActive !== undefined ? existing.renewalActive : true
-        };
-        localStorage.setItem("agp_user", JSON.stringify(userData));
+        const found = users.find(u => u.email === email && u.password === pass);
+        if (!found && email === "aigongsociety@gmail.com") {
+          const adminUser = { id: "AGP-ADMIN", name: "AI GONG ADMIN", email: email, tier: "VIP Elite", role: "admin" };
+          localStorage.setItem("agp_current_user", JSON.stringify(adminUser));
+          msg.className = "msg ok";
+          msg.textContent = d.okLog;
+          setTimeout(() => { window.location.href = "admin.html"; }, 600);
+          return;
+        }
+        if (!found) {
+          msg.className = "msg";
+          msg.textContent = d.errAuth;
+          return;
+        }
+        localStorage.setItem("agp_current_user", JSON.stringify(found));
+        msg.className = "msg ok";
+        msg.textContent = d.okLog;
+        setTimeout(() => { window.location.href = found.role === "admin" ? "admin.html" : "dashboard.html"; }, 600);
       }
+    };
 
-      const box = document.getElementById("statusBox");
-      box.textContent = dict.msg_ok;
-      box.style.display = "block";
-      setTimeout(() => {
-        window.location.href = "dashboard.html";
-      }, 900);
-    }
-
-    document.getElementById("themeToggle").addEventListener("click", () => {
-      applyTheme(currentTheme === "dark-gold" ? "white-gold" : "dark-gold");
-    });
-
-    applyLanguage(currentLang);
+    applyTheme(currentTheme);
+    applyLang(currentLang);
   </script>
 </body>
 </html>
