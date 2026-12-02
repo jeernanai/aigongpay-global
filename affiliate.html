@@ -64,6 +64,15 @@
     }
     .copy-btn:hover { background: var(--gold-hover); }
     .copy-status { text-align: center; font-size: 0.85rem; color: #22c55e; margin-top: 8px; min-height: 18px; font-weight: 600; }
+    .ref-count {
+      display: inline-block; background: var(--subcard); border: 1px solid var(--border);
+      color: var(--gold); font-weight: 800; font-size: 0.9rem; padding: 6px 12px; border-radius: 8px; margin-bottom: 12px;
+    }
+    .friend-item {
+      background: var(--subcard); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; margin-bottom: 8px; font-size: 0.88rem; line-height: 1.5;
+    }
+    .friend-item strong { color: var(--gold); }
     table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 0.88rem; }
     th, td { padding: 10px 8px; border: 1px solid var(--border); text-align: left; }
     th { background: var(--subcard); color: var(--gold); }
@@ -111,13 +120,22 @@
       <p class="desc" data-i18n="sub">แชร์ลิงก์ด้านล่างให้เพื่อนสมัครสมาชิก ระบบจะผูกค่าคอมมิชชัน 2 ชั้นเข้าบัญชีของคุณทันที</p>
 
       <div class="link-box">
-        <input type="text" id="refUrlInput" class="link-input" readonly value="https://aigongpay.store/auth.html?ref=AGP-639524" />
+        <input type="text" id="refUrlInput" class="link-input" readonly value="https://aigongpay.store/auth.html?ref=AGP-760319" />
         <button type="button" id="copyBtn" class="copy-btn" data-i18n="copyBtn">คัดลอกลิงก์แนะนำ</button>
         <div id="copyStatus" class="copy-status"></div>
       </div>
       <div style="font-size:0.86rem;color:var(--muted);">
-        <span data-i18n="codeLabel">รหัสแนะนำส่วนตัวของคุณ:</span> <strong id="myRefCode" style="color:var(--gold);">AGP-639524</strong>
+        <span data-i18n="codeLabel">รหัสแนะนำส่วนตัวของคุณ:</span> <strong id="myRefCode" style="color:var(--gold);">AGP-760319</strong>
       </div>
+    </div>
+
+    <div class="card">
+      <h2>รายชื่อเพื่อนที่สมัครต่อ</h2>
+      <div class="ref-count" id="friendCount">จำนวนเพื่อนที่สมัครต่อ: 0 คน</div>
+      <div id="friendList"></div>
+      <p class="desc" style="margin-top:10px;margin-bottom:0;font-size:0.82rem;">
+        หมายเหตุ: รายชื่อจะแสดงบัญชีที่สมัครในเบราว์เซอร์เดียวกันและระบุรหัสผู้แนะนำของคุณ หากเพื่อนสมัครจากมือถือคนละเครื่อง ให้เพื่อนแจ้งชื่อ/อีเมลหรือรหัสสมาชิกของเพื่อนเพื่อตรวจสอบในหน้าแอดมินครับ
+      </p>
     </div>
 
     <div class="card">
@@ -183,15 +201,34 @@
     let currentLang = localStorage.getItem("agp_lang") || "th";
     let currentTheme = localStorage.getItem("agp_theme") || "dark-gold";
 
+    function renderFriends(myCode, myEmail) {
+      const allUsers = JSON.parse(localStorage.getItem("agp_users") || "[]");
+      const friends = allUsers.filter(u => {
+        const r = (u.refBy || "").trim().toLowerCase();
+        return (r && (r === myCode.toLowerCase() || (myEmail && r === myEmail.toLowerCase()))) && u.email !== myEmail;
+      });
+      document.getElementById("friendCount").textContent = "จำนวนเพื่อนที่สมัครต่อ: " + friends.length + " คน";
+      const box = document.getElementById("friendList");
+      if (friends.length === 0) {
+        box.innerHTML = `<div class="friend-item" style="color:var(--muted);">ยังไม่มีรายชื่อเพื่อนที่สมัครต่อในเครื่องนี้</div>`;
+        return;
+      }
+      box.innerHTML = friends.map(f =>
+        `<div class="friend-item"><strong>${f.name || "Member"}</strong> (${f.email || "-"})<br/>รหัส: ${f.id || "-"} • แพ็กเกจ: ${f.tier || "Starter"}</div>`
+      ).join("");
+    }
+
     function syncUser() {
       const raw = localStorage.getItem("agp_current_user");
       const userBtn = document.getElementById("userActionBtn");
       const d = I18N[currentLang] || I18N.th;
-      let refCode = "AGP-639524";
+      let refCode = "AGP-760319";
+      let myEmail = "";
 
       if (raw) {
         const user = JSON.parse(raw);
         if (user.id) refCode = user.id;
+        if (user.email) myEmail = user.email;
         userBtn.textContent = (user.name || user.email) + " (" + d.logoutTxt + ")";
         userBtn.href = "#";
         userBtn.onclick = function(e) {
@@ -207,6 +244,7 @@
 
       document.getElementById("myRefCode").textContent = refCode;
       document.getElementById("refUrlInput").value = "https://aigongpay.store/auth.html?ref=" + refCode;
+      renderFriends(refCode, myEmail);
       updateCalc();
     }
 
