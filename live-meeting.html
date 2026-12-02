@@ -44,7 +44,15 @@
     .nav-grid a.active { background: var(--gold); color: #000; }
     main { max-width: 640px; margin: 22px auto; padding: 0 16px 50px; }
     h1 { font-size: 1.65rem; color: var(--gold); line-height: 1.25; margin-bottom: 8px; }
-    p.lead { font-size: 0.95rem; color: var(--muted); line-height: 1.55; margin-bottom: 18px; }
+    p.lead { font-size: 0.95rem; color: var(--muted); line-height: 1.55; margin-bottom: 16px; }
+    .diff-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin-bottom: 18px;
+    }
+    .diff-chip {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 12px; font-size: 0.82rem; line-height: 1.4;
+    }
+    .diff-chip strong { display: block; color: var(--gold); margin-bottom: 2px; font-size: 0.88rem; }
     .card {
       background: var(--card); border: 1.5px solid var(--gold); border-radius: 18px;
       padding: 20px 16px; margin-bottom: 18px; box-shadow: 0 10px 28px rgba(0,0,0,0.2);
@@ -76,15 +84,16 @@
       position: absolute; top: 10px; left: 10px; background: #dc2626; color: #fff;
       font-size: 0.75rem; font-weight: 800; padding: 4px 10px; border-radius: 6px; letter-spacing: 0.5px;
     }
+    .live-badge.paused { background: #d97706; }
     .room-tag {
-      position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.65); color: var(--gold);
+      position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.68); color: var(--gold);
       font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border);
     }
-    .placeholder-txt { color: var(--muted); font-size: 0.9rem; text-align: center; padding: 16px; }
-    .cam-controls { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .placeholder-txt { color: var(--muted); font-size: 0.9rem; text-align: center; padding: 16px; line-height: 1.6; }
+    .cam-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
     .cam-controls button {
-      padding: 10px 8px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--subcard); color: var(--text); font-weight: 700; font-size: 0.85rem; cursor: pointer;
+      padding: 11px 8px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--subcard); color: var(--text); font-weight: 700; font-size: 0.86rem; cursor: pointer;
     }
     .cam-controls button.gold { background: var(--gold); color: #000; border-color: var(--gold); }
     .filter-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
@@ -133,25 +142,42 @@
 
   <main>
     <h1>ศูนย์รวมไลฟ์สด ห้องประชุม และสรุปประชุม 8 ภาษา</h1>
-    <p class="lead">เปิดห้องไลฟ์สด ประชุมดีลธุรกิจ ปรับฟิลเตอร์หน้าสวย ใช้ผู้ช่วย AI ข้างจอ และสรุปประชุมครบทั้ง 8 ภาษา (2 USDT / รอบ)</p>
+    <p class="lead">จุดเด่นที่ต่างจากแพลตฟอร์มไลฟ์ทั่วไป: ไลฟ์และเจรจาดีลธุรกิจข้ามชาติได้ในที่เดียว พร้อมฟิลเตอร์หน้าสวย AI ช่วยร่างคำตอบข้างจอ และสรุปประชุม 8 ภาษา</p>
 
-    <!-- กล้องไลฟ์สด + ปุ่มแต่งหน้า/ฟิลเตอร์หน้าสวย -->
-    <div class="card">
+    <div class="diff-strip">
+      <div class="diff-chip">
+        <strong>1. Deal & Live Hub</strong>
+        ไลฟ์สดปิดดีล ส่งออก/นำเข้า และห้อง VIPA ไม่ใช่แค่ไลฟ์บันเทิง
+      </div>
+      <div class="diff-chip">
+        <strong>2. 8-Language AI Sidekick</strong>
+        มีผู้ช่วย AI ช่วยแปล/ร่างคำตอบข้างจอและสรุปประชุม 8 ภาษา
+      </div>
+      <div class="diff-chip">
+        <strong>3. Beauty + Gold Tone</strong>
+        แต่งหน้าสวยละมุน/โกลว์ได้ทันที พร้อมระบบสมาชิกและคอมมิชชันในตัว
+      </div>
+    </div>
+
+    <!-- กล้องไลฟ์สด + ปุ่มเริ่ม/พัก/ปิดกล้อง + ฟิลเตอร์หน้าสวย -->
+    <div class="card" id="camCard">
       <h2>กล้องไลฟ์สด & ฟิลเตอร์หน้าสวย</h2>
       <div class="live-stage">
         <span class="live-badge" id="liveBadge" style="display:none;">LIVE</span>
         <span class="room-tag" id="activeRoomLabel">[VIPA] Dubai & Asia Deal Hub</span>
         <video id="liveVideo" autoplay playsinline muted style="display:none;"></video>
         <div id="camPlaceholder" class="placeholder-txt">
-          กดปุ่ม <strong>"เปิดกล้องไลฟ์สด"</strong> ด้านล่างเพื่อเริ่มถ่ายทอดสดบนหน้าจอ<br/>
-          จากนั้นเลือกฟิลเตอร์หน้าสวยและเลื่อนระดับความเนียนได้เลยครับ
+          <strong>วิธีเริ่มไลฟ์:</strong> กดปุ่ม <strong>"เริ่มเปิดกล้อง"</strong> ด้านล่าง<br/>
+          <strong>วิธีหยุดพักชั่วคราว:</strong> กดปุ่ม <strong>"พักภาพ / ถ่ายต่อ"</strong><br/>
+          <strong>วิธีจบ/ปิดกล้อง:</strong> กดปุ่ม <strong>"ปิดกล้อง"</strong>
         </div>
       </div>
 
       <div class="cam-controls">
-        <button type="button" id="startCamBtn" class="gold">เปิดกล้องไลฟ์สด</button>
+        <button type="button" id="startCamBtn" class="gold">1. เริ่มเปิดกล้อง</button>
+        <button type="button" id="pauseCamBtn">2. พักภาพ / ถ่ายต่อ</button>
         <button type="button" id="switchCamBtn">สลับกล้องหน้า/หลัง</button>
-        <button type="button" id="stopCamBtn">ปิดกล้อง</button>
+        <button type="button" id="stopCamBtn">3. ปิดกล้อง</button>
       </div>
 
       <label>เลือกฟิลเตอร์หน้าสวย</label>
@@ -166,7 +192,7 @@
         <label for="beautyLevel">ระดับความเนียน & หน้าสว่าง: <strong id="beautyVal">65%</strong></label>
         <input type="range" id="beautyLevel" min="0" max="100" value="65" />
       </div>
-      <div id="camMsg" style="font-size:0.84rem;color:var(--muted);min-height:18px;"></div>
+      <div id="camMsg" style="font-size:0.84rem;color:var(--muted);min-height:18px;">สถานะ: ยังไม่ได้เปิดกล้อง</div>
     </div>
 
     <!-- สร้างห้องไลฟ์สด / ห้องประชุม -->
@@ -200,7 +226,7 @@
     </div>
 
     <!-- สรุปประชุมครบ 8 ภาษา -->
-    <div class="card">
+    <div class="card" id="summaryCard">
       <h2>สรุปประชุมครบ 8 ภาษา (2 USDT / รอบ)</h2>
       <p class="lead" style="margin-bottom:10px;font-size:0.88rem;">วางบันทึกประเด็นในรอบนี้ ใส่ TxID การโอน 2 USDT แล้วกดสร้างสรุปครบ 8 ภาษา</p>
       <div class="field">
@@ -214,7 +240,7 @@
     </div>
 
     <!-- ผู้ช่วย AI & แปลด่วนข้างจอ -->
-    <div class="card">
+    <div class="card" id="aiCard">
       <h2>ผู้ช่วย AI & แปลด่วนข้างจอ</h2>
       <div class="field">
         <input type="text" id="quickAiInput" placeholder="พิมพ์ข้อความให้ AI ช่วยแปลหรือร่าง..." />
@@ -228,6 +254,23 @@
     let stream = null;
     let facingMode = "user";
     let currentFilter = "beauty";
+    let isPaused = false;
+
+    function setBadgeState(mode) {
+      const badge = document.getElementById("liveBadge");
+      if (mode === "live") {
+        badge.style.display = "block";
+        badge.classList.remove("paused");
+        badge.textContent = "LIVE";
+      } else if (mode === "paused") {
+        badge.style.display = "block";
+        badge.classList.add("paused");
+        badge.textContent = "PAUSED";
+      } else {
+        badge.style.display = "none";
+        badge.classList.remove("paused");
+      }
+    }
 
     function applyVideoFilter() {
       const vid = document.getElementById("liveVideo");
@@ -277,30 +320,59 @@
         const vid = document.getElementById("liveVideo");
         vid.style.transform = facingMode === "user" ? "scaleX(-1)" : "scaleX(1)";
         vid.srcObject = stream;
+        vid.play();
         vid.style.display = "block";
+        isPaused = false;
+        document.getElementById("pauseCamBtn").textContent = "2. พักภาพ / ถ่ายต่อ";
         document.getElementById("camPlaceholder").style.display = "none";
-        document.getElementById("liveBadge").style.display = "block";
+        setBadgeState("live");
         applyVideoFilter();
-        msg.textContent = "เปิดกล้องเรียบร้อยแล้ว ปรับฟิลเตอร์หน้าสวยได้ทันที";
+        msg.textContent = "สถานะ: กำลังเปิดกล้องถ่ายทอดสด ปรับฟิลเตอร์หน้าสวยได้ทันที";
       } catch (err) {
-        msg.textContent = "ไม่สามารถเปิดกล้องได้: กรุณาอนุญาตสิทธิ์กล้องใน Safari (Settings > Safari > Camera)";
+        msg.textContent = "ไม่สามารถเปิดกล้องได้: กรุณาอนุญาตสิทธิ์กล้องใน Safari";
       }
     }
 
     document.getElementById("startCamBtn").onclick = startCamera;
+
+    document.getElementById("pauseCamBtn").onclick = function() {
+      const vid = document.getElementById("liveVideo");
+      const msg = document.getElementById("camMsg");
+      if (!stream) {
+        msg.textContent = "กรุณากด '1. เริ่มเปิดกล้อง' ก่อนครับ";
+        return;
+      }
+      if (!isPaused) {
+        vid.pause();
+        isPaused = true;
+        this.textContent = "2. ถ่ายต่อ (Resume)";
+        setBadgeState("paused");
+        msg.textContent = "สถานะ: พักภาพชั่วคราว (กด 'ถ่ายต่อ' เพื่อไปต่อ)";
+      } else {
+        vid.play();
+        isPaused = false;
+        this.textContent = "2. พักภาพ / ถ่ายต่อ";
+        setBadgeState("live");
+        msg.textContent = "สถานะ: กำลังถ่ายทอดสดต่อ";
+      }
+    };
+
     document.getElementById("switchCamBtn").onclick = function() {
       facingMode = facingMode === "user" ? "environment" : "user";
       if (stream) startCamera();
     };
+
     document.getElementById("stopCamBtn").onclick = function() {
       if (stream) {
         stream.getTracks().forEach(t => t.stop());
         stream = null;
       }
+      isPaused = false;
+      document.getElementById("pauseCamBtn").textContent = "2. พักภาพ / ถ่ายต่อ";
       document.getElementById("liveVideo").style.display = "none";
       document.getElementById("camPlaceholder").style.display = "block";
-      document.getElementById("liveBadge").style.display = "none";
-      document.getElementById("camMsg").textContent = "ปิดกล้องแล้ว";
+      setBadgeState("off");
+      document.getElementById("camMsg").textContent = "สถานะ: ปิดกล้องแล้ว";
     };
 
     function selectRoom(name) {
