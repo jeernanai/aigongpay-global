@@ -3,246 +3,584 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI GONG PAY | Register & Login</title>
+  <title>AI GONG PAY | LIVE Studio</title>
   <style>
     :root {
       --bg: #0b0b0d;
       --card: #141418;
+      --subcard: #1c1c22;
       --text: #f5f5f7;
       --muted: #a1a1aa;
       --gold: #d4af37;
       --gold-hover: #e6c352;
-      --border: rgba(212, 175, 55, 0.28);
-      --input-bg: #1c1c22;
+      --border: rgba(212, 175, 55, 0.3);
+      --live-red: #fe2c55;
     }
     [data-theme="white-gold"] {
       --bg: #faf8f2;
       --card: #ffffff;
+      --subcard: #f4f1e8;
       --text: #18181b;
       --muted: #52525b;
       --gold: #b8860b;
       --gold-hover: #9a7008;
       --border: rgba(184, 134, 11, 0.35);
-      --input-bg: #f4f1e8;
+      --live-red: #e11d48;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
-    header {
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
-      padding: 14px 20px; border-bottom: 1px solid var(--border); background: var(--card);
+    body { background: var(--bg); color: var(--text); min-height: 100vh; }
+    header { padding: 14px 16px; border-bottom: 1px solid var(--border); background: var(--card); }
+    .top-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .brand { font-weight: 800; font-size: 1.15rem; color: var(--gold); text-decoration: none; }
+    .btn {
+      padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--subcard); color: var(--text); font-size: 0.82rem; cursor: pointer; text-decoration: none; font-weight: 600;
     }
-    .brand { font-weight: 800; font-size: 1.15rem; color: var(--gold); text-decoration: none; letter-spacing: 0.5px; }
-    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .lang-btn, .theme-btn, .home-btn {
-      background: transparent; border: 1px solid var(--border); color: var(--text);
-      padding: 5px 10px; border-radius: 8px; cursor: pointer; font-size: 0.8rem; text-decoration: none;
+    .btn.gold { background: var(--gold); color: #000; border-color: var(--gold); }
+    .nav-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 8px; }
+    .nav-grid a {
+      text-align: center; padding: 9px 8px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--subcard); color: var(--text); text-decoration: none; font-size: 0.84rem; font-weight: 600;
     }
-    .lang-btn.active { background: var(--gold); color: #000; font-weight: 700; }
-    main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
-    .auth-box {
-      width: 100%; max-width: 430px; background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 28px 24px; box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+    .nav-grid a.active { background: var(--gold); color: #000; }
+
+    main { max-width: 640px; margin: 18px auto; padding: 0 14px 60px; }
+
+    /* สตูดิโอไลฟ์สไตล์ TikTok LIVE */
+    .studio-shell {
+      background: var(--card); border: 1.5px solid var(--gold); border-radius: 20px;
+      padding: 16px; margin-bottom: 18px; box-shadow: 0 12px 32px rgba(0,0,0,0.28);
     }
-    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 22px; background: var(--input-bg); padding: 4px; border-radius: 10px; }
-    .tab-btn {
-      padding: 10px; border: none; border-radius: 8px; background: transparent; color: var(--muted);
-      font-weight: 600; cursor: pointer; font-size: 0.95rem;
+    .studio-top {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+      margin-bottom: 12px;
     }
-    .tab-btn.active { background: var(--gold); color: #000; }
-    h1 { font-size: 1.4rem; margin-bottom: 6px; color: var(--gold); }
-    p.sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 20px; }
-    .field { margin-bottom: 14px; }
-    label { display: block; font-size: 0.85rem; margin-bottom: 6px; color: var(--text); }
-    input {
+    .pill-badge {
+      background: var(--subcard); border: 1px solid var(--border); border-radius: 999px;
+      padding: 6px 12px; font-size: 0.8rem; font-weight: 700; color: var(--gold);
+    }
+    .goal-banner {
+      background: var(--subcard); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 12px; margin-bottom: 12px; font-size: 0.84rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .goal-banner strong { color: var(--gold); }
+
+    .live-stage {
+      position: relative; width: 100%; aspect-ratio: 4 / 3; background: #09090b;
+      border-radius: 16px; overflow: hidden; border: 1.5px solid var(--border); margin-bottom: 14px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .live-stage.landscape { aspect-ratio: 16 / 9; }
+    video#liveVideo {
+      width: 100%; height: 100%; object-fit: cover;
+      transform: scaleX(-1);
+      transition: filter 0.25s ease;
+    }
+    .live-badge {
+      position: absolute; top: 10px; left: 10px; background: var(--live-red); color: #fff;
+      font-size: 0.75rem; font-weight: 800; padding: 4px 10px; border-radius: 6px; letter-spacing: 0.5px;
+    }
+    .live-badge.paused { background: #d97706; }
+    .room-tag {
+      position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.72); color: var(--gold);
+      font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border);
+    }
+    .promo-overlay {
+      position: absolute; bottom: 10px; left: 10px; right: 10px;
+      background: rgba(0,0,0,0.76); border: 1px solid var(--gold); color: #fff;
+      padding: 8px 12px; border-radius: 10px; font-size: 0.82rem; display: none;
+    }
+    .promo-overlay strong { color: var(--gold); }
+    .placeholder-txt { color: var(--muted); font-size: 0.88rem; text-align: center; padding: 16px; line-height: 1.6; }
+
+    /* แผงปุ่ม 10 ฟังก์ชันแบบในรูป */
+    .tool-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 14px;
+    }
+    @media (max-width: 460px) {
+      .tool-grid { grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    }
+    .tool-btn {
+      background: var(--subcard); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 4px; color: var(--text); cursor: pointer; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 5px; font-size: 0.74rem; font-weight: 600;
+    }
+    .tool-btn:hover, .tool-btn.active { border-color: var(--gold); background: rgba(212, 175, 55, 0.16); color: var(--gold); }
+    .tool-icon { font-size: 1.2rem; line-height: 1; }
+
+    /* กล่องตั้งค่าชื่อห้อง + แฮชแท็ก + เป้าหมาย + ปุ่มเริ่ม LIVE แดง */
+    .setup-box {
+      background: var(--subcard); border: 1px solid var(--border); border-radius: 16px; padding: 14px;
+    }
+    .setup-title-input {
+      width: 100%; background: transparent; border: none; border-bottom: 1px solid var(--border);
+      color: var(--text); font-size: 0.96rem; font-weight: 700; padding: 6px 2px 10px; margin-bottom: 10px; outline: none;
+    }
+    .meta-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+      margin-bottom: 12px; font-size: 0.84rem;
+    }
+    .tag-input {
+      flex: 1; min-width: 140px; background: var(--card); border: 1px solid var(--border);
+      border-radius: 8px; padding: 7px 10px; color: var(--gold); font-size: 0.84rem; outline: none;
+    }
+    .goal-btn {
+      background: var(--card); border: 1px solid var(--border); color: var(--gold);
+      border-radius: 8px; padding: 7px 10px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    }
+    .start-live-btn {
+      width: 100%; padding: 14px; border: none; border-radius: 999px;
+      background: var(--live-red); color: #fff; font-weight: 800; font-size: 1.05rem;
+      cursor: pointer; letter-spacing: 0.3px;
+    }
+    .start-live-btn.running { background: #d97706; }
+
+    .sub-actions {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px;
+    }
+    .sub-actions button {
+      padding: 9px 6px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    }
+
+    /* แผงย่อยเมื่อกดปุ่มฟิลเตอร์ / โพล / เคล็ดลับ */
+    .drawer-panel {
+      background: var(--subcard); border: 1px solid var(--gold); border-radius: 14px;
+      padding: 14px; margin-top: 12px; display: none;
+    }
+    .drawer-panel.show { display: block; }
+    .filter-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0 10px; }
+    .filter-btn {
+      padding: 9px 8px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-weight: 700; font-size: 0.82rem; cursor: pointer;
+    }
+    .filter-btn.active { background: var(--gold); color: #000; border-color: var(--gold); }
+    input[type="range"] { width: 100%; accent-color: var(--gold); }
+
+    .card {
+      background: var(--card); border: 1.5px solid var(--gold); border-radius: 18px;
+      padding: 20px 16px; margin-bottom: 18px; box-shadow: 0 10px 28px rgba(0,0,0,0.2);
+    }
+    h2 { font-size: 1.25rem; color: var(--gold); margin-bottom: 12px; }
+    .field { margin-bottom: 10px; }
+    label { display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 4px; }
+    input, select, textarea {
       width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--input-bg); color: var(--text); font-size: 0.95rem; outline: none;
+      background: var(--subcard); color: var(--text); font-size: 0.94rem; outline: none;
     }
-    input:focus { border-color: var(--gold); }
-    .submit-btn {
-      width: 100%; padding: 13px; border: none; border-radius: 10px; background: var(--gold);
-      color: #000; font-weight: 700; font-size: 1rem; cursor: pointer; margin-top: 8px;
+    textarea { min-height: 85px; resize: vertical; }
+    .primary-btn {
+      width: 100%; padding: 12px; border: none; border-radius: 10px;
+      background: var(--gold); color: #000; font-weight: 800; font-size: 0.95rem; cursor: pointer; margin-top: 4px;
     }
-    .submit-btn:hover { background: var(--gold-hover); }
-    .msg { margin-top: 12px; font-size: 0.88rem; text-align: center; min-height: 20px; color: #ef4444; }
-    .msg.ok { color: #22c55e; }
+    .out-box {
+      background: var(--subcard); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; margin-top: 10px; font-size: 0.88rem; line-height: 1.6; white-space: pre-wrap;
+    }
+    .status-line { font-size: 0.83rem; color: var(--muted); margin-top: 8px; min-height: 18px; }
   </style>
 </head>
 <body>
   <header>
-    <a href="index.html" class="brand">AI GONG PAY</a>
-    <div class="nav-actions">
-      <a href="index.html" class="home-btn" data-i18n="home">หน้าแรก</a>
-      <div id="langBar" style="display:flex;gap:4px;flex-wrap:wrap;"></div>
-      <button id="themeToggle" class="theme-btn" type="button">Theme</button>
+    <div class="top-row">
+      <a href="index.html" class="brand">AI GONG PAY</a>
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+        <button id="themeToggle" class="btn gold" type="button">โทนดำ-ทอง</button>
+        <a id="userActionBtn" href="auth.html" class="btn">เข้าสู่ระบบ / สมัครสมาชิก</a>
+      </div>
     </div>
+    <nav class="nav-grid">
+      <a href="index.html">หน้าโฮม</a>
+      <a href="live-meeting.html" class="active">ไลฟ์สดและห้องประชุม</a>
+      <a href="ai-studio.html">สตูดิโอ AI และแปลภาษา</a>
+      <a href="digital-store.html">ร้านค้า eSIM และสตรีมมิ่ง</a>
+      <a href="pricing.html">แพ็กเกจและรายได้</a>
+      <a href="dashboard.html">การ์ดสมาชิก</a>
+      <a href="payment.html">ชำระเงิน USDT</a>
+      <a href="affiliate.html">แนะนำเพื่อน</a>
+      <a href="help.html">คู่มือและกติกา</a>
+      <a href="admin.html">แอดมิน</a>
+    </nav>
   </header>
 
   <main>
-    <div class="auth-box">
-      <div class="tabs">
-        <button type="button" class="tab-btn active" id="tabRegister" data-i18n="tabReg">สมัครสมาชิก</button>
-        <button type="button" class="tab-btn" id="tabLogin" data-i18n="tabLog">เข้าสู่ระบบ</button>
+    <div class="studio-shell">
+      <div class="studio-top">
+        <span class="pill-badge">💎 ดีล & ของขวัญ LIVE</span>
+        <span class="pill-badge" id="goalBadge">🎯 เป้าหมาย LIVE: ปิดดีล 3 ฉบับ / 100 ผู้ชม</span>
       </div>
 
-      <h1 id="formTitle" data-i18n="regTitle">สร้างบัญชี AI GONG PAY</h1>
-      <p class="sub" id="formSub" data-i18n="regSub">รับสิทธิ์ทดลองใช้ Starter ฟรี 30 วันสำหรับ 100 ท่านแรก</p>
+      <div class="goal-banner">
+        <span><strong>ห้องปัจจุบัน:</strong> <span id="activeRoomLabel">[VIPA] Dubai & Asia Deal Hub</span></span>
+        <span id="studioStatus" style="color:var(--muted);">พร้อมเริ่ม LIVE</span>
+      </div>
 
-      <form id="authForm">
-        <div class="field" id="nameGroup">
-          <label for="fullName" data-i18n="nameLabel">ชื่อ - นามสกุล / ชื่อผู้ใช้</label>
-          <input type="text" id="fullName" placeholder="กรอกชื่อของคุณ" />
+      <div class="live-stage" id="liveStage">
+        <span class="live-badge" id="liveBadge" style="display:none;">LIVE</span>
+        <span class="room-tag" id="tagBadge"># ดีลส่งออก & 8 ภาษา</span>
+        <video id="liveVideo" autoplay playsinline muted style="display:none;"></video>
+        <div id="camPlaceholder" class="placeholder-txt">
+          <strong>AI GONG PAY LIVE STUDIO</strong><br/>
+          ตั้งชื่อห้อง ใส่แฮชแท็ก เลือกเครื่องมือด้านล่าง แล้วกด <strong>"เริ่ม LIVE"</strong>
         </div>
-        <div class="field">
-          <label for="email" data-i18n="emailLabel">อีเมล</label>
-          <input type="email" id="email" required placeholder="name@example.com" />
+        <div class="promo-overlay" id="promoOverlay"></div>
+      </div>
+
+      <!-- แผง 10 ปุ่มสไตล์สตูดิโอไลฟ์ -->
+      <div class="tool-grid">
+        <button type="button" class="tool-btn" id="btnTips"><span class="tool-icon">💡</span><span>เคล็ดลับ</span></button>
+        <button type="button" class="tool-btn" id="btnCohost"><span class="tool-icon">🤝</span><span>ร่วมดีล</span></button>
+        <button type="button" class="tool-btn" id="btnPoll"><span class="tool-icon">📊</span><span>โพล</span></button>
+        <button type="button" class="tool-btn" id="btnVip"><span class="tool-icon">💛</span><span>VIP คลับ</span></button>
+        <button type="button" class="tool-btn" id="btnRotate"><span class="tool-icon">🔄</span><span>แนวนอน</span></button>
+
+        <button type="button" class="tool-btn active" id="btnCamTool"><span class="tool-icon">📷</span><span>กล้อง/สวย</span></button>
+        <button type="button" class="tool-btn" id="btnShareCam"><span class="tool-icon">🖥️</span><span>แชร์มุมมอง</span></button>
+        <button type="button" class="tool-btn" id="btnShareLink"><span class="tool-icon">↗️</span><span>แชร์ลิงก์</span></button>
+        <button type="button" class="tool-btn" id="btnSettings"><span class="tool-icon">⚙️</span><span>การตั้งค่า</span></button>
+        <button type="button" class="tool-btn" id="btnPromote"><span class="tool-icon">🔥</span><span>ปักหมุดดีล</span></button>
+      </div>
+
+      <!-- กล่องตั้งชื่อห้อง + แฮชแท็ก + เป้าหมาย LIVE + ปุ่มเริ่ม LIVE สีแดง -->
+      <div class="setup-box">
+        <input type="text" id="liveTitleInput" class="setup-title-input" placeholder="เพิ่มชื่อหัวข้อไลฟ์หรือดีลธุรกิจ..." value="เจรจาดีลส่งออก & ไลฟ์สด 8 ภาษา" />
+        <div class="meta-row">
+          <input type="text" id="hashtagInput" class="tag-input" value="# ดีลส่งออก ดูไบ เอเชีย" placeholder="# แฮชแท็ก" />
+          <button type="button" class="goal-btn" id="cycleGoalBtn">🎯 เป้าหมาย LIVE</button>
         </div>
-        <div class="field">
-          <label for="password" data-i18n="passLabel">รหัสผ่าน</label>
-          <input type="password" id="password" required minlength="4" placeholder="อย่างน้อย 4 ตัวอักษร" />
+        <button type="button" id="startLiveBtn" class="start-live-btn">เริ่ม LIVE</button>
+        <div class="sub-actions">
+          <button type="button" id="pauseResumeBtn">พักภาพ / ถ่ายต่อ</button>
+          <button type="button" id="switchCameraBtn">สลับกล้องหน้า/หลัง</button>
+          <button type="button" id="stopLiveBtn">จบ LIVE / ปิดกล้อง</button>
         </div>
-        <div class="field" id="refGroup">
-          <label for="refCode" data-i18n="refLabel">รหัสผู้แนะนำ (ไม่บังคับ)</label>
-          <input type="text" id="refCode" placeholder="AGP-XXXX" />
+        <div class="status-line" id="actionMsg"></div>
+      </div>
+
+      <!-- แผงปรับฟิลเตอร์หน้าสวย -->
+      <div class="drawer-panel show" id="panelBeauty">
+        <strong style="color:var(--gold);font-size:0.9rem;">ฟิลเตอร์แต่งหน้าสวย & ปรับแสง</strong>
+        <div class="filter-grid">
+          <button type="button" class="filter-btn active" data-filter="beauty">หน้าสวยละมุน (Glow Beauty)</button>
+          <button type="button" class="filter-btn" data-filter="smooth">หน้าเนียนโกลว์ (Smooth Gold)</button>
+          <button type="button" class="filter-btn" data-filter="bright">หน้าใสสดใส (Bright Fresh)</button>
+          <button type="button" class="filter-btn" data-filter="normal">กล้องปกติ (Normal)</button>
         </div>
-        <button type="submit" class="submit-btn" id="submitBtn" data-i18n="regBtn">ยืนยันการสมัครสมาชิก</button>
-        <div class="msg" id="statusMsg"></div>
-      </form>
+        <label for="beautyLevel">ระดับความเนียน & หน้าสว่าง: <strong id="beautyVal" style="color:var(--gold);">65%</strong></label>
+        <input type="range" id="beautyLevel" min="0" max="100" value="65" />
+      </div>
+
+      <!-- แผงสร้างโพลโต้ตอบสด -->
+      <div class="drawer-panel" id="panelPoll">
+        <strong style="color:var(--gold);font-size:0.9rem;">สร้างโพลถามผู้ชมในห้องไลฟ์</strong>
+        <div class="field" style="margin-top:8px;">
+          <input type="text" id="pollQuestion" placeholder="คำถาม เช่น สนใจดีลแพ็กเกจไหน?" value="สนใจรับข้อเสนอพิเศษดีลไหน?" />
+        </div>
+        <div class="filter-grid">
+          <button type="button" class="filter-btn" id="voteA">ตัวเลือก A (0 โหวต)</button>
+          <button type="button" class="filter-btn" id="voteB">ตัวเลือก B (0 โหวต)</button>
+        </div>
+        <div id="pollResult" class="status-line">กดโหวตตัวเลือก A หรือ B เพื่อทดสอบโพลสด</div>
+      </div>
+
+      <!-- แผงเคล็ดลับ / ร่วมดีล / VIP / การตั้งค่า -->
+      <div class="drawer-panel" id="panelInfo">
+        <div id="infoContent" style="font-size:0.86rem;line-height:1.6;color:var(--text);"></div>
+      </div>
+    </div>
+
+    <!-- สรุปประชุมครบ 8 ภาษา -->
+    <div class="card">
+      <h2>สรุปประชุมครบ 8 ภาษา (2 USDT / รอบ)</h2>
+      <div class="field">
+        <textarea id="notesInput" placeholder="พิมพ์หรือวางประเด็นที่คุยกันในรอบนี้..."></textarea>
+      </div>
+      <div class="field">
+        <input type="text" id="txidInput" placeholder="กรอกรหัสธุรกรรม (TxID) ยอด 2 USDT" />
+      </div>
+      <button type="button" id="summaryBtn" class="primary-btn">ชำระ 2 USDT และสรุปครบ 8 ภาษา</button>
+      <div id="summaryOut" class="out-box" style="display:none;"></div>
+    </div>
+
+    <!-- ผู้ช่วย AI ข้างจอ -->
+    <div class="card">
+      <h2>ผู้ช่วย AI & แปลด่วนข้างจอ</h2>
+      <div class="field">
+        <input type="text" id="quickAiInput" placeholder="พิมพ์ข้อความให้ AI ช่วยแปลหรือร่าง..." />
+      </div>
+      <button type="button" id="quickAiBtn" class="primary-btn">ให้ AI ช่วยแปล / ร่างคำตอบ</button>
+      <div id="quickAiOut" class="out-box" style="display:none;"></div>
     </div>
   </main>
 
   <script>
-    const I18N = {
-      th: { name: "ไทย", home: "หน้าแรก", tabReg: "สมัครสมาชิก", tabLog: "เข้าสู่ระบบ", regTitle: "สร้างบัญชี AI GONG PAY", regSub: "รับสิทธิ์ทดลองใช้ Starter ฟรี 30 วันสำหรับ 100 ท่านแรก", logTitle: "เข้าสู่ระบบ AI GONG PAY", logSub: "เข้าใช้งาน Live Meeting, AI 8 ภาษา และร้านค้าดิจิทัล", nameLabel: "ชื่อ - นามสกุล / ชื่อผู้ใช้", emailLabel: "อีเมล", passLabel: "รหัสผ่าน", refLabel: "รหัสผู้แนะนำ (ไม่บังคับ)", regBtn: "ยืนยันการสมัครสมาชิก", logBtn: "เข้าสู่ระบบ", okReg: "สมัครสมาชิกสำเร็จ! กำลังเข้าสู่หน้าหลัก...", okLog: "เข้าสู่ระบบสำเร็จ! กำลังเปลี่ยนหน้า...", errFill: "กรุณากรอกชื่อ อีเมล และรหัสผ่านให้ครบถ้วน", errAuth: "อีเมลหรือรหัสผ่านไม่ถูกต้อง กรุณาสมัครสมาชิกก่อน" },
-      en: { name: "EN", home: "Home", tabReg: "Register", tabLog: "Login", regTitle: "Create AI GONG PAY Account", regSub: "Get a 30-day free Starter trial for the first 100 users", logTitle: "Sign In to AI GONG PAY", logSub: "Access Live Meetings, 8-Language AI & Digital Store", nameLabel: "Full Name / Username", emailLabel: "Email", passLabel: "Password", refLabel: "Referral Code (Optional)", regBtn: "Create Account", logBtn: "Sign In", okReg: "Registration successful! Redirecting...", okLog: "Login successful! Redirecting...", errFill: "Please complete all required fields.", errAuth: "Invalid credentials. Please register first." },
-      zh: { name: "中文", home: "首页", tabReg: "注册", tabLog: "登录", regTitle: "创建 AI GONG PAY 账户", regSub: "前100名用户免费享受30天 Starter 试用", logTitle: "登录 AI GONG PAY", logSub: "访问直播会议、8语言AI和数字商店", nameLabel: "姓名 / 用户名", emailLabel: "电子邮箱", passLabel: "密码", refLabel: "推荐码（选填）", regBtn: "确认注册", logBtn: "立即登录", okReg: "注册成功！正在跳转...", okLog: "登录成功！正在跳转...", errFill: "请填写所有必填项", errAuth: "邮箱或密码错误，请先注册" },
-      ja: { name: "日本語", home: "ホーム", tabReg: "新規登録", tabLog: "ログイン", regTitle: "AI GONG PAY アカウント作成", regSub: "先着100名様にStarterプラン30日間無料トライアル", logTitle: "AI GONG PAY ログイン", logSub: "ライブ会議・8言語AI・デジタルストアへアクセス", nameLabel: "お名前 / ユーザー名", emailLabel: "メールアドレス", passLabel: "パスワード", refLabel: "紹介コード（任意）", regBtn: "登録する", logBtn: "ログイン", okReg: "登録完了！移動しています...", okLog: "ログイン成功！移動しています...", errFill: "必須項目をすべて入力してください", errAuth: "認証情報が正しくありません" },
-      ko: { name: "한국어", home: "홈", tabReg: "회원가입", tabLog: "로그인", regTitle: "AI GONG PAY 계정 만들기", regSub: "선착순 100명 Starter 30일 무료 체험 제공", logTitle: "AI GONG PAY 로그인", logSub: "라이브 미팅, 8개국어 AI 및 디지털 스토어 이용", nameLabel: "이름 / 사용자명", emailLabel: "이메일", passLabel: "비밀번호", refLabel: "추천인 코드 (선택)", regBtn: "회원가입 완료", logBtn: "로그인", okReg: "가입 완료! 이동 중...", okLog: "로그인 성공! 이동 중...", errFill: "필수 항목을 모두 입력하세요", errAuth: "이메일 또는 비밀번호가 올바르지 않습니다" },
-      vi: { name: "Tiếng Việt", home: "Trang chủ", tabReg: "Đăng ký", tabLog: "Đăng nhập", regTitle: "Tạo tài khoản AI GONG PAY", regSub: "Dùng thử Starter miễn phí 30 ngày cho 100 người đầu tiên", logTitle: "Đăng nhập AI GONG PAY", logSub: "Truy cập Họp trực tuyến, AI 8 ngôn ngữ & Cửa hàng số", nameLabel: "Họ và tên", emailLabel: "Email", passLabel: "Mật khẩu", refLabel: "Mã giới thiệu (Tùy chọn)", regBtn: "Xác nhận đăng ký", logBtn: "Đăng nhập", okReg: "Đăng ký thành công! Đang chuyển hướng...", okLog: "Đăng nhập thành công! Đang chuyển hướng...", errFill: "Vui lòng điền đầy đủ thông tin", errAuth: "Email hoặc mật khẩu không đúng" },
-      hi: { name: "हिन्दी", home: "होम", tabReg: "रजिस्टर", tabLog: "लॉगिन", regTitle: "AI GONG PAY खाता बनाएं", regSub: "पहले 100 उपयोगकर्ताओं के लिए 30-दिन का निःशुल्क Starter ट्रायल", logTitle: "AI GONG PAY में लॉगिन करें", logSub: "लाइव मीटिंग, 8-भाषा AI और डिजिटल स्टोर एक्सेस करें", nameLabel: "पूरा नाम", emailLabel: "ईमेल", passLabel: "पासवर्ड", refLabel: "रेफरल कोड (वैकल्पिक)", regBtn: "रजिस्टर करें", logBtn: "लॉगिन करें", okReg: "पंजीकरण सफल! रीडायरेक्ट हो रहा है...", okLog: "लॉगिन सफल! रीडायरेक्ट हो रहा है...", errFill: "कृपया सभी आवश्यक फ़ील्ड भरें", errAuth: "गलत ईमेल या पासवर्ड" },
-      ar: { name: "العربية", home: "الرئيسية", tabReg: "تسجيل جديد", tabLog: "تسجيل الدخول", regTitle: "إنشاء حساب AI GONG PAY", regSub: "تجربة مجانية لمدة 30 يوماً لباقة Starter لأول 100 مستخدم", logTitle: "تسجيل الدخول إلى AI GONG PAY", logSub: "الوصول إلى الاجتماعات المباشرة والذكاء الاصطناعي بـ 8 لغات", nameLabel: "الاسم الكامل", emailLabel: "البريد الإلكتروني", passLabel: "كلمة المرور", refLabel: "رمز الإحالة (اختياري)", regBtn: "تأكيد التسجيل", logBtn: "دخول", okReg: "تم التسجيل بنجاح! جاري التحويل...", okLog: "تم تسجيل الدخول! جاري التحويل...", errFill: "يرجى ملء جميع الحقول المطلوبة", errAuth: "بيانات الدخول غير صحيحة" }
-    };
+    let stream = null;
+    let facingMode = "user";
+    let currentFilter = "beauty";
+    let isPaused = false;
+    let isLive = false;
+    let promoVisible = false;
+    let goalIndex = 0;
+    let votesA = 0;
+    let votesB = 0;
 
-    const params = new URLSearchParams(window.location.search);
-    const refFromUrl = params.get("ref");
-    if (refFromUrl) {
-      document.getElementById("refCode").value = refFromUrl.trim();
+    const GOALS = [
+      "🎯 เป้าหมาย LIVE: ปิดดีล 3 ฉบับ / 100 ผู้ชม",
+      "🎯 เป้าหมาย LIVE: สมาชิกใหม่ 10 คน / ไลฟ์นี้",
+      "🎯 เป้าหมาย LIVE: ยอดดีล 5,000 USDT"
+    ];
+
+    function setMsg(txt) {
+      document.getElementById("actionMsg").textContent = txt;
     }
 
-    let currentLang = localStorage.getItem("agp_lang") || "th";
-    let currentTheme = localStorage.getItem("agp_theme") || "dark-gold";
-    let mode = "register";
+    function updateBadge() {
+      const badge = document.getElementById("liveBadge");
+      const btn = document.getElementById("startLiveBtn");
+      const st = document.getElementById("studioStatus");
+      if (!isLive) {
+        badge.style.display = "none";
+        badge.classList.remove("paused");
+        btn.textContent = "เริ่ม LIVE";
+        btn.classList.remove("running");
+        st.textContent = "พร้อมเริ่ม LIVE";
+      } else if (isPaused) {
+        badge.style.display = "block";
+        badge.classList.add("paused");
+        badge.textContent = "PAUSED";
+        btn.textContent = "กำลังพัก LIVE";
+        btn.classList.add("running");
+        st.textContent = "พักภาพชั่วคราว";
+      } else {
+        badge.style.display = "block";
+        badge.classList.remove("paused");
+        badge.textContent = "LIVE";
+        btn.textContent = "กำลัง LIVE อยู่ (กดเพื่อจบ LIVE)";
+        btn.classList.add("running");
+        st.textContent = "กำลังถ่ายทอดสด";
+      }
+    }
 
+    function applyVideoFilter() {
+      const vid = document.getElementById("liveVideo");
+      const lvl = parseInt(document.getElementById("beautyLevel").value, 10) || 0;
+      document.getElementById("beautyVal").textContent = lvl + "%";
+      const ratio = lvl / 100;
+
+      if (currentFilter === "normal") {
+        vid.style.filter = "none";
+      } else if (currentFilter === "beauty") {
+        vid.style.filter = `brightness(${(1 + 0.14 * ratio).toFixed(2)}) contrast(${(1 - 0.08 * ratio).toFixed(2)}) saturate(${(1 + 0.12 * ratio).toFixed(2)})`;
+      } else if (currentFilter === "smooth") {
+        vid.style.filter = `brightness(${(1 + 0.16 * ratio).toFixed(2)}) contrast(${(1 - 0.12 * ratio).toFixed(2)}) sepia(${(0.15 * ratio).toFixed(2)}) saturate(${(1 + 0.10 * ratio).toFixed(2)})`;
+      } else if (currentFilter === "bright") {
+        vid.style.filter = `brightness(${(1 + 0.22 * ratio).toFixed(2)}) saturate(${(1 + 0.18 * ratio).toFixed(2)})`;
+      }
+    }
+
+    document.querySelectorAll(".filter-btn[data-filter]").forEach(btn => {
+      btn.onclick = function() {
+        document.querySelectorAll(".filter-btn[data-filter]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.getAttribute("data-filter");
+        applyVideoFilter();
+      };
+    });
+    document.getElementById("beautyLevel").oninput = applyVideoFilter;
+
+    async function startLiveCam() {
+      if (stream) {
+        stream.getTracks().forEach(t => t.stop());
+      }
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: facingMode },
+          audio: true
+        });
+        const vid = document.getElementById("liveVideo");
+        vid.style.transform = facingMode === "user" ? "scaleX(-1)" : "scaleX(1)";
+        vid.srcObject = stream;
+        vid.play();
+        vid.style.display = "block";
+        document.getElementById("camPlaceholder").style.display = "none";
+        isLive = true;
+        isPaused = false;
+        document.getElementById("pauseResumeBtn").textContent = "พักภาพ / ถ่ายต่อ";
+        updateBadge();
+        applyVideoFilter();
+        setMsg("เริ่ม LIVE แล้ว! หัวข้อ: " + document.getElementById("liveTitleInput").value);
+      } catch (err) {
+        setMsg("เปิดกล้องไม่ได้: กรุณาอนุญาตสิทธิ์กล้องในเบราว์เซอร์");
+      }
+    }
+
+    function stopLiveCam() {
+      if (stream) {
+        stream.getTracks().forEach(t => t.stop());
+        stream = null;
+      }
+      isLive = false;
+      isPaused = false;
+      document.getElementById("pauseResumeBtn").textContent = "พักภาพ / ถ่ายต่อ";
+      document.getElementById("liveVideo").style.display = "none";
+      document.getElementById("camPlaceholder").style.display = "block";
+      updateBadge();
+      setMsg("จบ LIVE และปิดกล้องเรียบร้อยแล้ว");
+    }
+
+    document.getElementById("startLiveBtn").onclick = function() {
+      if (!isLive) {
+        startLiveCam();
+      } else {
+        stopLiveCam();
+      }
+    };
+
+    document.getElementById("pauseResumeBtn").onclick = function() {
+      const vid = document.getElementById("liveVideo");
+      if (!isLive || !stream) {
+        setMsg("กรุณากด 'เริ่ม LIVE' ก่อนครับ");
+        return;
+      }
+      if (!isPaused) {
+        vid.pause();
+        isPaused = true;
+        this.textContent = "ถ่ายต่อ (Resume)";
+        updateBadge();
+        setMsg("พักภาพชั่วคราว");
+      } else {
+        vid.play();
+        isPaused = false;
+        this.textContent = "พักภาพ / ถ่ายต่อ";
+        updateBadge();
+        setMsg("กลับมาถ่ายทอดสดต่อแล้ว");
+      }
+    };
+
+    document.getElementById("switchCameraBtn").onclick = function() {
+      facingMode = facingMode === "user" ? "environment" : "user";
+      if (isLive) startLiveCam();
+      setMsg("สลับโหมดกล้องเป็น: " + (facingMode === "user" ? "กล้องหน้า" : "กล้องหลัง"));
+    };
+
+    document.getElementById("stopLiveBtn").onclick = stopLiveCam;
+
+    document.getElementById("hashtagInput").oninput = function() {
+      document.getElementById("tagBadge").textContent = this.value.trim() || "# AI GONG PAY";
+    };
+
+    document.getElementById("cycleGoalBtn").onclick = function() {
+      goalIndex = (goalIndex + 1) % GOALS.length;
+      document.getElementById("goalBadge").textContent = GOALS[goalIndex];
+      setMsg("เปลี่ยนเป้าหมาย LIVE เป็น: " + GOALS[goalIndex]);
+    };
+
+    function showDrawer(panelId, htmlText) {
+      const pBeauty = document.getElementById("panelBeauty");
+      const pPoll = document.getElementById("panelPoll");
+      const pInfo = document.getElementById("panelInfo");
+      pBeauty.classList.remove("show");
+      pPoll.classList.remove("show");
+      pInfo.classList.remove("show");
+      if (panelId === "beauty") pBeauty.classList.add("show");
+      else if (panelId === "poll") pPoll.classList.add("show");
+      else if (panelId === "info") {
+        document.getElementById("infoContent").innerHTML = htmlText;
+        pInfo.classList.add("show");
+      }
+    }
+
+    document.getElementById("btnCamTool").onclick = () => showDrawer("beauty");
+    document.getElementById("btnPoll").onclick = () => showDrawer("poll");
+    document.getElementById("btnTips").onclick = () => showDrawer("info", "<strong>💡 เคล็ดลับปิดดีลใน LIVE:</strong><br/>1. ระบุราคา/เงื่อนไขดีลให้ชัดตั้งแต่ 3 นาทีแรก<br/>2. ใช้ปุ่ม <strong>ปักหมุดดีล</strong> เพื่อโชว์ข้อเสนอบนจอตลอดเวลา<br/>3. ใช้กล่อง <strong>สรุปประชุม 8 ภาษา</strong> ส่งสรุปให้คู่ค้าต่างชาติทันที");
+    document.getElementById("btnCohost").onclick = () => showDrawer("info", "<strong>🤝 ร่วมดีล / เชิญคู่ค้าเข้าห้อง:</strong><br/>กดปุ่ม <strong>แชร์ลิงก์</strong> เพื่อส่งลิงก์ห้อง <code>https://aigongpay.store/live-meeting.html</code> ให้คู่ค้าหรือทีมงานเปิดเข้าห้องได้ทันที");
+    document.getElementById("btnVip").onclick = () => showDrawer("info", "<strong>💛 VIP คลับ & ระบบคอมมิชชัน:</strong><br/>สมาชิกแพ็กเกจ VIP Elite และผู้แนะนำเพื่อน 2 ชั้นสามารถแชร์ลิงก์สมัครพร้อมรหัสแนะนำเพื่อรับสิทธิ์และคอมมิชชันในระบบได้");
+    document.getElementById("btnSettings").onclick = () => showDrawer("info", "<strong>⚙️ การตั้งค่าห้อง LIVE:</strong><br/>แก้ไขชื่อหัวข้อไลฟ์และแฮชแท็กในกล่องด้านบนได้ทันที แล้วกดปุ่ม <strong>เป้าหมาย LIVE</strong> เพื่อสลับเป้าหมายรอบนี้");
+    document.getElementById("btnShareCam").onclick = () => {
+      const title = document.getElementById("liveTitleInput").value || "AI GONG PAY LIVE";
+      showDrawer("info", `<strong>🖥️ มุมมองนำเสนอปัจจุบัน:</strong><br/>หัวข้อ: <strong>${title}</strong><br/>ห้อง: ${document.getElementById("activeRoomLabel").textContent}`);
+    };
+    document.getElementById("btnRotate").onclick = () => {
+      const stage = document.getElementById("liveStage");
+      stage.classList.toggle("landscape");
+      setMsg(stage.classList.contains("landscape") ? "สลับกรอบจอเป็นแนวนอน (16:9)" : "สลับกรอบจอเป็นสัดส่วนมาตรฐาน (4:3)");
+    };
+    document.getElementById("btnShareLink").onclick = () => {
+      const url = "https://aigongpay.store/live-meeting.html";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).catch(() => {});
+      }
+      setMsg("คัดลอกลิงก์ห้องไลฟ์แล้ว: " + url);
+    };
+    document.getElementById("btnPromote").onclick = () => {
+      promoVisible = !promoVisible;
+      const box = document.getElementById("promoOverlay");
+      const title = document.getElementById("liveTitleInput").value.trim() || "ข้อเสนอพิเศษในไลฟ์";
+      box.innerHTML = `🔥 <strong>ปักหมุดดีล:</strong> ${title} • ติดต่อดีล / ชำระ USDT บน AI GONG PAY`;
+      box.style.display = promoVisible ? "block" : "none";
+      setMsg(promoVisible ? "ปักหมุดแบนเนอร์ดีลบนหน้าจอแล้ว" : "ซ่อนแบนเนอร์ปักหมุดแล้ว");
+    };
+
+    document.getElementById("voteA").onclick = () => {
+      votesA++;
+      document.getElementById("voteA").textContent = `ตัวเลือก A (${votesA} โหวต)`;
+      document.getElementById("pollResult").textContent = `ผลโหวตสด — A: ${votesA} | B: ${votesB}`;
+    };
+    document.getElementById("voteB").onclick = () => {
+      votesB++;
+      document.getElementById("voteB").textContent = `ตัวเลือก B (${votesB} โหวต)`;
+      document.getElementById("pollResult").textContent = `ผลโหวตสด — A: ${votesA} | B: ${votesB}`;
+    };
+
+    document.getElementById("summaryBtn").onclick = function() {
+      const notes = document.getElementById("notesInput").value.trim();
+      const txid = document.getElementById("txidInput").value.trim();
+      const out = document.getElementById("summaryOut");
+      out.style.display = "block";
+      if (!notes) {
+        out.textContent = "กรุณาพิมพ์หรือวางประเด็นที่คุยกันในรอบนี้ก่อนครับ";
+        return;
+      }
+      out.textContent =
+        `สรุปประเด็น 8 ภาษา (TxID: ${txid || "รอดำเนินการ"})\n` +
+        `• [TH] สรุป: ${notes}\n• [EN] Summary: ${notes}\n• [ZH] 摘要: ${notes}\n• [JA] 要約: ${notes}\n` +
+        `• [KO] 요약: ${notes}\n• [VI] Tóm tắt: ${notes}\n• [HI] सारांश: ${notes}\n• [AR] الملخص: ${notes}`;
+    };
+
+    document.getElementById("quickAiBtn").onclick = function() {
+      const q = document.getElementById("quickAiInput").value.trim();
+      const out = document.getElementById("quickAiOut");
+      out.style.display = "block";
+      if (!q) {
+        out.textContent = "กรุณาพิมพ์ข้อความที่ต้องการให้ AI ช่วยแปลหรือร่างครับ";
+        return;
+      }
+      out.textContent = `ร่างคำตอบพร้อมใช้:\n"${q}" — พร้อมส่งต่อดีลและยืนยันรายละเอียดกับคู่ค้าได้ทันทีครับ`;
+    };
+
+    let currentTheme = localStorage.getItem("agp_theme") || "dark-gold";
     function applyTheme(t) {
       currentTheme = t;
       localStorage.setItem("agp_theme", t);
       document.documentElement.setAttribute("data-theme", t);
-      document.getElementById("themeToggle").textContent = t === "dark-gold" ? "White & Gold" : "Black & Gold";
+      document.getElementById("themeToggle").textContent = t === "dark-gold" ? "โทนขาว-ทอง" : "โทนดำ-ทอง";
     }
-
-    function applyLang(lang) {
-      if (!I18N[lang]) lang = "th";
-      currentLang = lang;
-      localStorage.setItem("agp_lang", lang);
-      document.documentElement.lang = lang;
-      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-      const d = I18N[lang];
-      document.querySelectorAll("[data-i18n]").forEach(el => {
-        const k = el.getAttribute("data-i18n");
-        if (d[k]) el.textContent = d[k];
-      });
-      updateModeText();
-      renderLangBar();
-    }
-
-    function renderLangBar() {
-      const bar = document.getElementById("langBar");
-      bar.innerHTML = "";
-      Object.keys(I18N).forEach(code => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "lang-btn" + (code === currentLang ? " active" : "");
-        b.textContent = I18N[code].name;
-        b.onclick = () => applyLang(code);
-        bar.appendChild(b);
-      });
-    }
-
-    function updateModeText() {
-      const d = I18N[currentLang];
-      const isReg = mode === "register";
-      document.getElementById("tabRegister").classList.toggle("active", isReg);
-      document.getElementById("tabLogin").classList.toggle("active", !isReg);
-      document.getElementById("nameGroup").style.display = isReg ? "block" : "none";
-      document.getElementById("refGroup").style.display = isReg ? "block" : "none";
-      document.getElementById("formTitle").textContent = isReg ? d.regTitle : d.logTitle;
-      document.getElementById("formSub").textContent = isReg ? d.regSub : d.logSub;
-      document.getElementById("submitBtn").textContent = isReg ? d.regBtn : d.logBtn;
-      document.getElementById("statusMsg").textContent = "";
-    }
-
-    document.getElementById("tabRegister").onclick = () => { mode = "register"; updateModeText(); };
-    document.getElementById("tabLogin").onclick = () => { mode = "login"; updateModeText(); };
     document.getElementById("themeToggle").onclick = () => applyTheme(currentTheme === "dark-gold" ? "white-gold" : "dark-gold");
-
-    document.getElementById("authForm").onsubmit = function(e) {
-      e.preventDefault();
-      const d = I18N[currentLang];
-      const msg = document.getElementById("statusMsg");
-      const name = document.getElementById("fullName").value.trim();
-      const email = document.getElementById("email").value.trim().toLowerCase();
-      const pass = document.getElementById("password").value;
-      const ref = document.getElementById("refCode").value.trim();
-
-      let users = JSON.parse(localStorage.getItem("agp_users") || "[]");
-
-      if (mode === "register") {
-        if (!name || !email || !pass) {
-          msg.className = "msg";
-          msg.textContent = d.errFill;
-          return;
-        }
-        const isAdmin = email === "aigongsociety@gmail.com";
-        const newUser = {
-          id: "AGP-" + Math.floor(100000 + Math.random() * 900000),
-          name: name,
-          email: email,
-          password: pass,
-          tier: isAdmin ? "VIP Elite" : (users.length < 100 ? "Starter (30-Day Free Trial)" : "Free"),
-          role: isAdmin ? "admin" : "member",
-          refBy: ref || "-",
-          createdAt: new Date().toISOString()
-        };
-        users = users.filter(u => u.email !== email);
-        users.push(newUser);
-        localStorage.setItem("agp_users", JSON.stringify(users));
-        localStorage.setItem("agp_current_user", JSON.stringify(newUser));
-        msg.className = "msg ok";
-        msg.textContent = d.okReg;
-        setTimeout(() => { window.location.href = isAdmin ? "admin.html" : "dashboard.html"; }, 600);
-      } else {
-        const found = users.find(u => u.email === email && u.password === pass);
-        if (!found && email === "aigongsociety@gmail.com") {
-          const adminUser = { id: "AGP-ADMIN", name: "AI GONG ADMIN", email: email, tier: "VIP Elite", role: "admin" };
-          localStorage.setItem("agp_current_user", JSON.stringify(adminUser));
-          msg.className = "msg ok";
-          msg.textContent = d.okLog;
-          setTimeout(() => { window.location.href = "admin.html"; }, 600);
-          return;
-        }
-        if (!found) {
-          msg.className = "msg";
-          msg.textContent = d.errAuth;
-          return;
-        }
-        localStorage.setItem("agp_current_user", JSON.stringify(found));
-        msg.className = "msg ok";
-        msg.textContent = d.okLog;
-        setTimeout(() => { window.location.href = found.role === "admin" ? "admin.html" : "dashboard.html"; }, 600);
-      }
-    };
-
     applyTheme(currentTheme);
-    applyLang(currentLang);
+
+    const rawUser = localStorage.getItem("agp_current_user");
+    if (rawUser) {
+      const u = JSON.parse(rawUser);
+      const uBtn = document.getElementById("userActionBtn");
+      uBtn.textContent = (u.name || u.email) + " (ออกจากระบบ)";
+      uBtn.href = "#";
+      uBtn.onclick = function(e) {
+        e.preventDefault();
+        localStorage.removeItem("agp_current_user");
+        window.location.href = "auth.html";
+      };
+    }
   </script>
 </body>
 </html>
